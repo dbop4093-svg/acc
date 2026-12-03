@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D I F M Facility Portal</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono for statement numbers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp institutional icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              800: '#16283e',
+              900: '#0f1c2e',
+              950: '#09121e',
+            },
+            olive: {
+              50: '#f5f8f2',
+              100: '#e6eee0',
+              600: '#4b6b3c',
+              700: '#3b562e',
+              800: '#2e4324',
+            },
+            gold: {
+              400: '#e2b857',
+              500: '#c99a32',
+              600: '#a87d20',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle animations and print rules */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    /* Subtle architectural grid background for lock screen */
+    .bg-blueprint {
+      background-color: #09121e;
+      background-image: 
+        radial-gradient(circle at 50% 25%, rgba(75, 107, 60, 0.18), transparent 60%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-shadow-none { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-olive-600 selection:text-white">
+
+  <!-- =====================================================================
+       VIEW 1: LOCK-SCREEN LOGIN PORTAL
+       ===================================================================== -->
+  <main id="lockScreen" class="bg-blueprint min-h-screen flex-1 flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+    
+    <!-- Decorative subtle corner security markers -->
+    <div class="hidden sm:flex items-center gap-2 absolute top-6 left-6 text-slate-400 text-xs font-mono tracking-wider uppercase">
+      <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+      <span>Terminal Locked • Restricted Zone</span>
+    </div>
+    <div class="hidden sm:block absolute top-6 right-6 text-slate-500 text-xs font-mono">
+      SEC-LVL: INSTITUTIONAL // DIFM-HQ
+    </div>
+
+    <!-- Main Lock Card -->
+    <div id="lockCard" class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden transition-all duration-300">
+      
+      <!-- Top Institutional Banner -->
+      <div class="bg-navy-900 px-6 pt-8 pb-7 text-center relative border-b-4 border-gold-500">
+        <!-- Custom Affordable Housing Logo with Olive Leaves on Either Side -->
+        <div class="flex justify-center mb-4">
+          <div class="bg-white/10 p-3 rounded-2xl border border-white/15 shadow-inner backdrop-blur-sm">
+            <svg class="w-28 h-16" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="D I F M Affordable Housing Logo">
+              <!-- Left Olive Branch & Leaves -->
+              <g stroke="#84b067" stroke-width="2.5" stroke-linecap="round">
+                <path d="M68 96 C46 84, 34 62, 38 32" fill="none"/>
+              </g>
+              <g fill="#84b067">
+                <!-- Left Outer Leaves -->
+                <path d="M44 82 C30 82, 24 72, 34 66 C41 62, 46 72, 44 82 Z"/>
+                <path d="M36 65 C22 61, 20 49, 31 46 C38 44, 40 55, 36 65 Z"/>
+                <path d="M35 47 C23 40, 25 28, 36 28 C43 28, 41 39, 35 47 Z"/>
+                <!-- Left Inner Leaves -->
+                <path d="M54 87 C56 74, 66 69, 70 78 C73 85, 63 89, 54 87 Z"/>
+                <path d="M44 71 C48 58, 59 55, 61 64 C63 71, 53 74, 44 71 Z"/>
+                <path d="M40 53 C46 41, 57 40, 57 49 C57 56, 48 57, 40 53 Z"/>
+                <!-- Tip Leaf -->
+                <path d="M38 32 C35 20, 44 13, 49 21 C52 27, 45 32, 38 32 Z"/>
+              </g>
+              <!-- Left Olives -->
+              <circle cx="48" cy="79" r="3" fill="#e2b857"/>
+              <circle cx="42" cy="59" r="3" fill="#e2b857"/>
+
+              <!-- Right Olive Branch & Leaves (Symmetric Mirror) -->
+              <g stroke="#84b067" stroke-width="2.5" stroke-linecap="round">
+                <path d="M152 96 C174 84, 186 62, 182 32" fill="none"/>
+              </g>
+              <g fill="#84b067">
+                <!-- Right Outer Leaves -->
+                <path d="M176 82 C190 82, 196 72, 186 66 C179 62, 174 72, 176 82 Z"/>
+                <path d="M184 65 C198 61, 200 49, 189 46 C182 44, 180 55, 184 65 Z"/>
+                <path d="M185 47 C197 40, 195 28, 184 28 C177 28, 179 39, 185 47 Z"/>
+                <!-- Right Inner Leaves -->
+                <path d="M166 87 C164 74, 154 69, 150 78 C147 85, 157 89, 166 87 Z"/>
+                <path d="M176 71 C172 58, 161 55, 159 64 C157 71, 167 74, 176 71 Z"/>
+                <path d="M180 53 C174 41, 163 40, 163 49 C163 56, 172 57, 180 53 Z"/>
+                <!-- Tip Leaf -->
+                <path d="M182 32 C185 20, 176 13, 171 21 C168 27, 175 32, 182 32 Z"/>
+              </g>
+              <!-- Right Olives -->
+              <circle cx="172" cy="79" r="3" fill="#e2b857"/>
+              <circle cx="178" cy="59" r="3" fill="#e2b857"/>
+
+              <!-- Central Affordable Housing Emblem -->
+              <!-- Outer Roof -->
+              <path d="M72 54 L110 24 L148 54" stroke="#e2b857" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Inner Secondary Roofline -->
+              <path d="M81 56 L110 33 L139 56" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+              <!-- Chimney -->
+              <path d="M131 38 V28 H138 V43" fill="#e2b857"/>
+              <!-- House Body -->
+              <path d="M84 55 V88 H136 V55" fill="#1e3a5f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Central Doorway -->
+              <rect x="103" y="67" width="14" height="21" rx="2" fill="#e2b857"/>
+              <!-- Left & Right Windows -->
+              <rect x="90" y="61" width="8" height="8" rx="1" fill="#ffffff" opacity="0.9"/>
+              <rect x="122" y="61" width="8" height="8" rx="1" fill="#ffffff" opacity="0.9"/>
+              <!-- Foundation Base -->
+              <line x1="74" y1="89" x2="146" y2="89" stroke="#e2b857" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-widest text-white uppercase">
+          D I F M Facility Portal
+        </h1>
+        <p class="text-xs text-slate-300 tracking-wider uppercase mt-1 font-medium">
+          Affordable Housing &amp; Estate Administration
+        </p>
+      </div>
+
+      <!-- Lock Status & Login Form -->
+      <div class="p-6 sm:p-8">
+        <!-- Prominent Lock Symbol & Restricted Status Box -->
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6 flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 shadow-md">
+            <i class="fa-solid fa-lock text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-red-100 text-red-700 border border-red-200">
+                <i class="fa-solid fa-shield-halved mr-1"></i> Locked
+              </span>
+              <span class="text-xs font-mono text-slate-500">AUTH-REQ</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800 mt-1">
+              Password required, otherwise access is restricted.
+            </p>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Authorized facility credentials are mandatory to inspect account statements.
+            </p>
+          </div>
+        </div>
+
+        <!-- Error Message Banner (Hidden by default) -->
+        <div id="loginError" class="hidden mb-5 bg-red-50 border-l-4 border-red-600 text-red-800 p-3.5 rounded-r-lg text-sm flex items-center gap-2.5">
+          <i class="fa-solid fa-circle-exclamation text-red-600 shrink-0"></i>
+          <div>
+            <p class="font-bold text-xs uppercase tracking-wide">Access Restricted: Invalid Password</p>
+            <p class="text-xs text-red-700 mt-0.5">Please enter the exact lowercase access key to unlock the portal.</p>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-5" novalidate>
+          <div>
+            <label for="portalPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+              Portal Access Password
+            </label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <i class="fa-solid fa-key text-sm"></i>
+              </div>
+              <input
+                type="password"
+                id="portalPassword"
+                name="portalPassword"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Enter lowercase access password..."
+                class="w-full pl-10 pr-11 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-olive-600 focus:border-olive-600 focus:bg-white transition-all"
+                required
+              />
+              <button
+                type="button"
+                id="togglePasswordBtn"
+                aria-label="Toggle password visibility"
+                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700 focus:outline-none"
+              >
+                <i id="togglePasswordIcon" class="fa-solid fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-4 bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-white font-semibold text-sm rounded-xl shadow-lg shadow-navy-900/20 flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-unlock-keyhole text-gold-400"></i>
+            <span>Unlock Account Dashboard</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Lock Card Footer -->
+      <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+        <span><i class="fa-solid fa-lock text-slate-400 mr-1"></i> Encrypted Session</span>
+        <span>D I F M Housing Division</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       VIEW 2: ACCOUNT DASHBOARD (Hidden until unlocked)
+       ===================================================================== -->
+  <div id="dashboardView" class="hidden min-h-screen flex-col flex-1">
+    
+    <!-- Top Institutional Header -->
+    <header class="bg-navy-900 text-white border-b-4 border-gold-500 shadow-md sticky top-0 z-30 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        
+        <!-- Left Brand & Logo -->
+        <div class="flex items-center gap-3.5">
+          <!-- Custom Affordable Housing Logo with Olive Leaves -->
+          <div class="bg-white/10 p-1.5 rounded-xl border border-white/15 shrink-0">
+            <svg class="w-16 h-10 sm:w-20 sm:h-11" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="D I F M Affordable Housing Logo">
+              <!-- Left Olive Branch -->
+              <path d="M68 96 C46 84, 34 62, 38 32" stroke="#84b067" stroke-width="2.5" stroke-linecap="round"/>
+              <g fill="#84b067">
+                <path d="M44 82 C30 82, 24 72, 34 66 C41 62, 46 72, 44 82 Z"/>
+                <path d="M36 65 C22 61, 20 49, 31 46 C38 44, 40 55, 36 65 Z"/>
+                <path d="M35 47 C23 40, 25 28, 36 28 C43 28, 41 39, 35 47 Z"/>
+                <path d="M54 87 C56 74, 66 69, 70 78 C73 85, 63 89, 54 87 Z"/>
+                <path d="M44 71 C48 58, 59 55, 61 64 C63 71, 53 74, 44 71 Z"/>
+                <path d="M40 53 C46 41, 57 40, 57 49 C57 56, 48 57, 40 53 Z"/>
+                <path d="M38 32 C35 20, 44 13, 49 21 C52 27, 45 32, 38 32 Z"/>
+              </g>
+              <circle cx="48" cy="79" r="3" fill="#e2b857"/>
+              <circle cx="42" cy="59" r="3" fill="#e2b857"/>
+              <!-- Right Olive Branch -->
+              <path d="M152 96 C174 84, 186 62, 182 32" stroke="#84b067" stroke-width="2.5" stroke-linecap="round"/>
+              <g fill="#84b067">
+                <path d="M176 82 C190 82, 196 72, 186 66 C179 62, 174 72, 176 82 Z"/>
+                <path d="M184 65 C198 61, 200 49, 189 46 C182 44, 180 55, 184 65 Z"/>
+                <path d="M185 47 C197 40, 195 28, 184 28 C177 28, 179 39, 185 47 Z"/>
+                <path d="M166 87 C164 74, 154 69, 150 78 C147 85, 157 89, 166 87 Z"/>
+                <path d="M176 71 C172 58, 161 55, 159 64 C157 71, 167 74, 176 71 Z"/>
+                <path d="M180 53 C174 41, 163 40, 163 49 C163 56, 172 57, 180 53 Z"/>
+                <path d="M182 32 C185 20, 176 13, 171 21 C168 27, 175 32, 182 32 Z"/>
+              </g>
+              <circle cx="172" cy="79" r="3" fill="#e2b857"/>
+              <circle cx="178" cy="59" r="3" fill="#e2b857"/>
+              <!-- Housing Emblem -->
+              <path d="M72 54 L110 24 L148 54" stroke="#e2b857" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M81 56 L110 33 L139 56" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+              <path d="M131 38 V28 H138 V43" fill="#e2b857"/>
+              <path d="M84 55 V88 H136 V55" fill="#1e3a5f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="103" y="67" width="14" height="21" rx="2" fill="#e2b857"/>
+              <rect x="90" y="61" width="8" height="8" rx="1" fill="#ffffff" opacity="0.9"/>
+              <rect x="122" y="61" width="8" height="8" rx="1" fill="#ffffff" opacity="0.9"/>
+              <line x1="74" y1="89" x2="146" y2="89" stroke="#e2b857" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-xl font-extrabold tracking-widest uppercase text-white">
+                D I F M Facility Portal
+              </h1>
+              <span class="px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded-full bg-olive-600/40 text-emerald-200 border border-emerald-400/30">
+                Account Dashboard
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 mt-0.5 hidden sm:block">
+              Affordable Housing, Land &amp; Commercial Unit Allotment Registry
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Status & Logout Action -->
+        <div class="flex items-center gap-3 ml-auto sm:ml-0">
+          <!-- Authenticated Session Indicator -->
+          <div class="hidden md:flex items-center gap-2 bg-navy-950/70 border border-slate-700/80 px-3 py-1.5 rounded-lg text-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="text-slate-300 font-medium">Unlocked:</span>
+            <span class="font-mono text-gold-400 font-semibold">barbarossa001</span>
+          </div>
+
+          <!-- Print Statement Button -->
+          <button
+            type="button"
+            onclick="window.print()"
+            title="Print Current Statement"
+            class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white border border-white/15 transition-colors cursor-pointer"
+          >
+            <i class="fa-solid fa-print text-sm"></i>
+          </button>
+
+          <!-- Prominent Logout Button with Logout Symbol -->
+          <button
+            type="button"
+            id="logoutBtn"
+            class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm shadow-md flex items-center gap-2 transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Dashboard Body: Left Navigation Column + Right Statement Screen -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        
+        <!-- LEFT COLUMN: 3 Menu Items (Land, Flat, Stores) -->
+        <aside class="lg:col-span-3 space-y-4 no-print">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+            <div class="px-5 py-4 bg-slate-50 border-b border-slate-200/80">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                Asset Categories
+              </p>
+              <h2 class="text-sm font-bold text-navy-900 mt-0.5">
+                Property Portfolio Menu
+              </h2>
+            </div>
+
+            <!-- Navigation Menu Items -->
+            <nav class="p-3 space-y-1.5" aria-label="Account Sections">
+              <!-- Menu Item 1: Land -->
+              <button
+                type="button"
+                data-tab="land"
+                class="nav-tab-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-left font-semibold text-sm transition-all cursor-pointer bg-navy-900 text-white shadow-sm"
+              >
+                <span class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center text-gold-400">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                  </span>
+                  <span>Land</span>
+                </span>
+                <i class="fa-solid fa-chevron-right text-xs opacity-80"></i>
+              </button>
+
+              <!-- Menu Item 2: Flat -->
+              <button
+                type="button"
+                data-tab="flat"
+                class="nav-tab-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-left font-semibold text-sm transition-all cursor-pointer text-slate-700 hover:bg-slate-100"
+              >
+                <span class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-olive-700">
+                    <i class="fa-solid fa-building"></i>
+                  </span>
+                  <span>Flat</span>
+                </span>
+                <i class="fa-solid fa-chevron-right text-xs opacity-40"></i>
+              </button>
+
+              <!-- Menu Item 3: Stores -->
+              <button
+                type="button"
+                data-tab="stores"
+                class="nav-tab-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-left font-semibold text-sm transition-all cursor-pointer text-slate-700 hover:bg-slate-100"
+              >
+                <span class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-olive-700">
+                    <i class="fa-solid fa-store"></i>
+                  </span>
+                  <span>Stores</span>
+                </span>
+                <i class="fa-solid fa-chevron-right text-xs opacity-40"></i>
+              </button>
+            </nav>
+          </div>
+
+          <!-- Quick Institutional Summary Card -->
+          <div class="bg-olive-50 border border-olive-600/20 rounded-2xl p-5">
+            <div class="flex items-center gap-2.5 text-olive-800 font-bold text-xs uppercase tracking-wider mb-2">
+              <i class="fa-solid fa-circle-info text-olive-700"></i>
+              <span>Registry Verification</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              All booking amounts, square footage specifications, and lottery schedules displayed on this portal reflect official D I F M Housing ledger records.
+            </p>
+            <div class="mt-3 pt-3 border-t border-olive-600/15 flex items-center justify-between text-[11px] font-mono text-olive-800">
+              <span>LEDGER STATUS</span>
+              <span class="font-bold">ACTIVE / VERIFIED</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT SCREEN: Account Statement Panels -->
+        <section class="lg:col-span-9">
+
+          <!-- ===============================================================
+               PANEL 1: LAND STATEMENT OF ACCOUNT
+               =============================================================== -->
+          <div id="panel-land" class="tab-panel animate-fade-in bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden print-shadow-none">
+            
+            <!-- Statement Header Bar -->
+            <div class="bg-slate-50 px-6 sm:px-8 py-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200">
+                    <i class="fa-solid fa-hourglass-half mr-1"></i> Provisional Booking — Awaiting Lottery
+                  </span>
+                  <span class="text-xs font-mono text-slate-500">REF: DIFM/LND/8K-01</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">
+                  Statement of Account — Land Booking
+                </h2>
+              </div>
+              <div class="sm:text-right">
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Account Category</p>
+                <p class="text-sm font-bold text-olive-700">Residential Land Plot (8 Katas)</p>
+              </div>
+            </div>
+
+            <!-- Statement Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+              
+              <!-- Primary Financial Metric Boxes -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">Amount Paid (Land Booking)</p>
+                  <p class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1.5 font-mono">₹1,35,000</p>
+                  <p class="text-xs text-emerald-700 mt-1 font-medium">Rupees One Lakh Thirty-Five Thousand</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Land Measurement</p>
+                  <p class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1.5">8 Katas</p>
+                  <p class="text-xs text-slate-600 mt-1 font-medium">Registered Booking Quantum</p>
+                </div>
+
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-amber-800">Balance Payment Schedule</p>
+                  <p class="text-lg font-extrabold text-navy-900 mt-1.5">Post-Lottery</p>
+                  <p class="text-xs text-amber-800 mt-1 font-medium">Pending amount to be paid after lottery</p>
+                </div>
+              </div>
+
+              <!-- Formal Statement Narrative & Ledger Table -->
+              <div class="border border-slate-200 rounded-xl overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                      <th class="py-3.5 px-5 font-semibold">Statement Particular</th>
+                      <th class="py-3.5 px-5 font-semibold">Recorded Details</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 text-sm">
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-4 px-5 font-semibold text-slate-700 w-1/3">Booking Payment Received</td>
+                      <td class="py-4 px-5 text-slate-900 font-medium">
+                        Paid for land booking: <span class="font-bold text-emerald-700">Rupees 1,35,000</span> for <span class="font-bold">8 cottah highly restricted</span> land.
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-4 px-5 font-semibold text-slate-700">Balance / Pending Amount</td>
+                      <td class="py-4 px-5 text-slate-900 font-medium">
+                        Pending amount to be paid after lottery.
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-4 px-5 font-semibold text-slate-700">Allotment Confirmation Policy</td>
+                      <td class="py-4 px-5 text-slate-900 font-medium">
+                        This does not signify a land allotment. Only after lottery, allotment is confirmed.
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-4 px-5 font-semibold text-slate-700">Areas to be Considered</td>
+                      <td class="py-4 px-5">
+                        <div class="flex flex-wrap gap-2">
+                          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-olive-100 text-olive-800 border border-olive-600/25">
+                            <i class="fa-solid fa-location-dot text-olive-700"></i> Newtown
+                          </span>
+                          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-olive-100 text-olive-800 border border-olive-600/25">
+                            <i class="fa-solid fa-location-dot text-olive-700"></i> Rajarhat
+                          </span>
+                          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-olive-100 text-olive-800 border border-olive-600/25">
+                            <i class="fa-solid fa-location-dot text-olive-700"></i> Salt Lake
+                          </span>
+                          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-olive-100 text-olive-800 border border-olive-600/25">
+                            <i class="fa-solid fa-location-dot text-olive-700"></i> Greater Kolkata
+                          </span>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Mandatory Allotment Disclaimer Banner -->
+              <div class="bg-amber-50 border-l-4 border-amber-500 p-4 sm:p-5 rounded-r-xl flex items-start gap-3.5">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg mt-0.5 shrink-0"></i>
+                <div>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-900">
+                    Important Allotment Notice
+                  </h3>
+                  <p class="text-sm font-semibold text-amber-950 mt-1">
+                    This does not signify a land allotment. Only after lottery, allotment is confirmed.
+                  </p>
+                  <p class="text-xs text-amber-800 mt-1">
+                    Designated zones under consideration for lottery draw: <strong>Newtown, Rajarhat, Salt Lake, and Greater Kolkata</strong>. Pending balance is payable strictly upon formal lottery allotment.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               PANEL 2: FLAT STATEMENT OF ACCOUNT
+               =============================================================== -->
+          <div id="panel-flat" class="tab-panel hidden animate-fade-in bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden print-shadow-none">
+            
+            <!-- Statement Header Bar -->
+            <div class="bg-slate-50 px-6 sm:px-8 py-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-blue-100 text-blue-800 border border-blue-200">
+                    <i class="fa-solid fa-calendar-check mr-1"></i> Lottery Scheduled: July 2027
+                  </span>
+                  <span class="text-xs font-mono text-slate-500">REF: DIFM/FLT/1180-DS</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">
+                  Statement of Account — Civil Housing Flat
+                </h2>
+              </div>
+              <div class="sm:text-right">
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Applicant Name</p>
+                <p class="text-base font-extrabold text-navy-900">D. Shukla</p>
+              </div>
+            </div>
+
+            <!-- Statement Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+              
+              <!-- Key Metrics Grid -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">Booking Amount Received</p>
+                  <p class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1.5 font-mono">₹4,95,000</p>
+                  <p class="text-xs text-emerald-700 mt-1 font-medium">Rupees Four Lakhs Ninety-Five Thousand</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Civil Housing Flat Area</p>
+                  <p class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1.5">1,180 <span class="text-base font-bold text-slate-600">sq. ft.</span></p>
+                  <p class="text-xs text-slate-600 mt-1 font-medium">Registered Flat Specification</p>
+                </div>
+
+                <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-blue-800">Lottery Schedule</p>
+                  <p class="text-2xl font-extrabold text-navy-900 mt-1.5">July 2027</p>
+                  <p class="text-xs text-blue-700 mt-1 font-medium">Official Draw Conduct Window</p>
+                </div>
+              </div>
+
+              <!-- Formal Statement Ledger Table -->
+              <div class="border border-slate-200 rounded-xl overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                      <th class="py-3.5 px-5 font-semibold">Statement Particular</th>
+                      <th class="py-3.5 px-5 font-semibold">Recorded Details</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 text-sm">
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-4 px-5 font-semibold text-slate-700 w-1/3">Registered Beneficiary</td>
+                      <td class="py-4 px-5 text-slate-900 font-bold">
+                        D. Shukla
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-4 px-5 font-semibold text-slate-700">Payment Receipt Summary</td>
+                      <td class="py-4 px-5 text-slate-900 font-medium">
+                        Received <span class="font-bold text-emerald-700">Rupees 4,95,000</span> for booking of civil housing flat of <span class="font-bold">1,180 square feet</span> in name of <span class="font-bold">D. Shukla</span>.
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-4 px-5 font-semibold text-slate-700">Property Type &amp; Dimension</td>
+                      <td class="py-4 px-5 text-slate-900 font-medium">
+                        Civil Housing Flat — 1,180 sq. ft.
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-4 px-5 font-semibold text-slate-700">Lottery Milestone</td>
+                      <td class="py-4 px-5 text-slate-900 font-bold text-blue-800">
+                        Lottery to be conducted in July 2027.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Institutional Verification Box -->
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 flex items-start gap-3.5">
+                <i class="fa-solid fa-file-circle-check text-olive-700 text-lg mt-0.5 shrink-0"></i>
+                <div>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900">
+                    Booking Receipt Acknowledgment
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                    Receipt of <strong>Rupees 4,95,000</strong> is duly credited towards the civil housing flat booking (1,180 sq. ft.) registered under <strong>D. Shukla</strong>. Allotment numbers will be finalized following the lottery scheduled in <strong>July 2027</strong>.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               PANEL 3: STORES STATEMENT OF ACCOUNT
+               =============================================================== -->
+          <div id="panel-stores" class="tab-panel hidden animate-fade-in bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden print-shadow-none">
+            
+            <!-- Statement Header Bar -->
+            <div class="bg-slate-50 px-6 sm:px-8 py-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-olive-100 text-olive-800 border border-olive-600/25">
+                    <i class="fa-solid fa-key mr-1"></i> Possession: September 2027
+                  </span>
+                  <span class="text-xs font-mono text-slate-500">REF: DIFM/STR/1040-MS</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">
+                  Statement of Account — Stores / Unit Registry
+                </h2>
+              </div>
+              <div class="sm:text-right">
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Booked In Name Of</p>
+                <p class="text-base font-extrabold text-navy-900">Mithu Sahana</p>
+              </div>
+            </div>
+
+            <!-- Statement Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+              
+              <!-- Key Metrics Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Payment Received</p>
+                  <p class="text-2xl font-extrabold text-navy-900 mt-1 font-mono">₹2,25,000</p>
+                  <p class="text-[11px] text-emerald-700 mt-1 font-medium">Rupees 2 Lakhs 25 Thousand</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Booked Area</p>
+                  <p class="text-2xl font-extrabold text-navy-900 mt-1">1,040 <span class="text-sm font-bold text-slate-600">sq. ft.</span></p>
+                  <p class="text-[11px] text-slate-600 mt-1 font-medium">Flat Booked Specification</p>
+                </div>
+
+                <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Allotment Date</p>
+                  <p class="text-xl font-extrabold text-navy-900 mt-1">July 2027</p>
+                  <p class="text-[11px] text-blue-700 mt-1 font-medium">Official Allotment Schedule</p>
+                </div>
+
+                <div class="bg-olive-50 border border-olive-600/25 rounded-xl p-4">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-olive-800">Possession Date</p>
+                  <p class="text-xl font-extrabold text-navy-900 mt-1">September 2027</p>
+                  <p class="text-[11px] text-olive-700 mt-1 font-medium">Scheduled Handover</p>
+                </div>
+              </div>
+
+              <!-- Formal Statement Ledger Table -->
+              <div class="border border-slate-200 rounded-xl overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                      <th class="py-3.5 px-5 font-semibold">Statement Particular</th>
+                      <th class="py-3.5 px-5 font-semibold">Recorded Details</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 text-sm">
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-4 px-5 font-semibold text-slate-700 w-1/3">Allottee / Applicant Name</td>
+                      <td class="py-4 px-5 text-slate-900 font-bold">
+                        Mithu Sahana
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-4 px-5 font-semibold text-slate-700">Unit &amp; Area Details</td>
+                      <td class="py-4 px-5 text-slate-900 font-medium">
+                        Flat booked for <span class="font-bold">Mithu Sahana</span>, <span class="font-bold">1,040 square feet</span>.
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-4 px-5 font-semibold text-slate-700">Payment Received</td>
+                      <td class="py-4 px-5 text-slate-900 font-bold text-emerald-700">
+                        Rupees 2 Lakhs 25 Thousand (₹2,25,000)
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-4 px-5 font-semibold text-slate-700">Allotment &amp; Possession Timeline</td>
+                      <td class="py-4 px-5 text-slate-900 font-medium">
+                        Allotment in <span class="font-bold text-blue-800">July 2027</span>, possession in <span class="font-bold text-olive-800">September 2027</span>.
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-4 px-5 font-semibold text-slate-700">Delay / Legal Case Remark</td>
+                      <td class="py-4 px-5 text-slate-900 font-medium">
+                        There was a <span class="font-bold text-red-700">6-year gap because of a court case for invalid land</span>.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Highlighted Official Legal / Case Note Banner -->
+              <div class="bg-red-50/80 border-l-4 border-red-600 p-4 sm:p-5 rounded-r-xl flex items-start gap-3.5">
+                <i class="fa-solid fa-scale-balanced text-red-600 text-lg mt-0.5 shrink-0"></i>
+                <div>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-red-900">
+                    Official Registry Note — Litigation &amp; Schedule Gap
+                  </h3>
+                  <p class="text-sm font-semibold text-red-950 mt-1">
+                    Flat booked for Mithu Sahana (1,040 sq. ft.) — Payment received: Rupees 2 Lakhs 25 Thousand. Allotment in July 2027, possession in September 2027.
+                  </p>
+                  <p class="text-xs sm:text-sm text-red-800 mt-1.5 font-medium">
+                    Please note: There was a <strong>6-year gap because of a court case for invalid land</strong> prior to the revised July 2027 allotment and September 2027 possession schedule.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         INSTITUTIONAL FOOTER
+         ===================================================================== -->
+    <footer class="bg-navy-950 text-slate-300 border-t border-slate-800 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-slate-800/90 items-center">
+          
+          <!-- Footer Brand -->
+          <div class="flex items-center gap-3">
+            <div class="bg-white/5 p-1.5 rounded-lg border border-white/10">
+              <svg class="w-12 h-8" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M68 96 C46 84, 34 62, 38 32" stroke="#84b067" stroke-width="3" stroke-linecap="round"/>
+                <path d="M152 96 C174 84, 186 62, 182 32" stroke="#84b067" stroke-width="3" stroke-linecap="round"/>
+                <path d="M72 54 L110 24 L148 54" stroke="#e2b857" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M84 55 V88 H136 V55" fill="#1e3a5f" stroke="#ffffff" stroke-width="3"/>
+                <rect x="103" y="67" width="14" height="21" fill="#e2b857"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold tracking-widest text-white uppercase">D I F M Facility Portal</p>
+              <p class="text-xs text-slate-400">Affordable Housing &amp; Urban Development Authority</p>
+            </div>
+          </div>
+
+          <!-- Center Disclaimer -->
+          <div class="text-xs text-slate-400 leading-relaxed">
+            <p class="font-semibold text-slate-300 uppercase tracking-wider mb-1">Confidential Account Statement</p>
+            <p>
+              Information displayed within this portal is restricted to authorized account holders. Official allotments are subject to lottery verification and statutory compliance.
+            </p>
+          </div>
+
+          <!-- Right Status & Quick Lock Action -->
+          <div class="md:text-right space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-700/40 text-emerald-300 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>Portal Security: Active</span>
+            </div>
+            <p class="text-xs text-slate-500">
+              Designated Zones: Newtown • Rajarhat • Salt Lake • Greater Kolkata
+            </p>
+          </div>
+
+        </div>
+
+        <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <p>&copy; 2026–2027 D I F M Facility Portal. All Rights Reserved.</p>
+          <p class="font-mono">SYSTEM ID: DIFM-PORTAL-V4 // SESSION PROTECTED</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC (Authentication, Tab Switching & Session Lock)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Required exact lowercase password
+      const REQUIRED_PASSKEY = 'barbarossa001';
+
+      // DOM References
+      const lockScreen = document.getElementById('lockScreen');
+      const lockCard = document.getElementById('lockCard');
+      const dashboardView = document.getElementById('dashboardView');
+      const loginForm = document.getElementById('loginForm');
+      const passwordInput = document.getElementById('portalPassword');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const togglePasswordIcon = document.getElementById('togglePasswordIcon');
+      const loginError = document.getElementById('loginError');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const navTabBtns = document.querySelectorAll('.nav-tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      // Toggle Password Visibility
+      togglePasswordBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.getAttribute('type') === 'password';
+        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+        togglePasswordIcon.classList.toggle('fa-eye', !isPassword);
+        togglePasswordIcon.classList.toggle('fa-eye-slash', isPassword);
+        passwordInput.focus();
+      });
+
+      // Handle Login / Unlock Submission
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const enteredValue = passwordInput.value.trim();
+
+        // Exact lowercase match check for 'barbarossa001'
+        if (enteredValue === REQUIRED_PASSKEY) {
+          loginError.classList.add('hidden');
+          passwordInput.value = '';
+          // Reset password field to masked state
+          passwordInput.setAttribute('type', 'password');
+          togglePasswordIcon.classList.add('fa-eye');
+          togglePasswordIcon.classList.remove('fa-eye-slash');
+
+          // Transition from Lock Screen to Account Dashboard
+          lockScreen.classList.add('hidden');
+          dashboardView.classList.remove('hidden');
+          dashboardView.classList.add('flex');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          // Display error & trigger shake animation
+          loginError.classList.remove('hidden');
+          lockCard.classList.remove('animate-shake');
+          void lockCard.offsetWidth; // trigger reflow for repeated shakes
+          lockCard.classList.add('animate-shake');
+          passwordInput.focus();
+          passwordInput.select();
+        }
+      });
+
+      // Hide error alert as soon as user starts re-typing
+      passwordInput.addEventListener('input', function () {
+        if (!loginError.classList.contains('hidden')) {
+          loginError.classList.add('hidden');
+        }
+      });
+
+      // Left Column Navigation Switching (Land, Flat, Stores)
+      function switchTab(targetTab) {
+        // Update navigation button styles
+        navTabBtns.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-tab') === targetTab;
+          const iconWrapper = btn.querySelector('span > span');
+          const chevron = btn.querySelector('.fa-chevron-right');
+
+          if (isSelected) {
+            btn.classList.remove('text-slate-700', 'hover:bg-slate-100');
+            btn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+            if (iconWrapper) {
+              iconWrapper.classList.remove('bg-slate-100', 'text-olive-700');
+              iconWrapper.classList.add('bg-white/15', 'text-gold-400');
+            }
+            if (chevron) {
+              chevron.classList.remove('opacity-40');
+              chevron.classList.add('opacity-80');
+            }
+          } else {
+            btn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+            btn.classList.add('text-slate-700', 'hover:bg-slate-100');
+            if (iconWrapper) {
+              iconWrapper.classList.remove('bg-white/15', 'text-gold-400');
+              iconWrapper.classList.add('bg-slate-100', 'text-olive-700');
+            }
+            if (chevron) {
+              chevron.classList.remove('opacity-80');
+              chevron.classList.add('opacity-40');
+            }
+          }
+        });
+
+        // Show selected statement panel on the right
+        tabPanels.forEach((panel) => {
+          if (panel.id === `panel-${targetTab}`) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      }
+
+      navTabBtns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const tabName = this.getAttribute('data-tab');
+          switchTab(tabName);
+        });
+      });
+
+      // Handle Logout: Lock session and return to Lock Screen
+      logoutBtn.addEventListener('click', function () {
+        dashboardView.classList.add('hidden');
+        dashboardView.classList.remove('flex');
+        lockScreen.classList.remove('hidden');
+        loginError.classList.add('hidden');
+        passwordInput.value = '';
+        // Reset active tab back to default ('land') for next login
+        switchTab('land');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => passwordInput.focus(), 100);
+      });
+
+      // Autofocus password input on initial load
+      window.addEventListener('DOMContentLoaded', () => {
+        passwordInput.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
