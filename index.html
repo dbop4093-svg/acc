@@ -1,98 +1,1716 @@
-<!-- ... existing code ... -->
-            <!-- Statement Header Bar -->
-            <div class="bg-gradient-to-r from-olive-900 via-olive-800 to-obsidian-900 px-6 sm:px-8 py-6 border-b border-gold-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <div class="flex items-center gap-2.5 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-obsidian-950 text-gold-300 border border-gold-500/50">
-                    <i class="fa-solid fa-hourglass-half mr-1 text-gold-400"></i> Provisional Booking — Awaiting Lottery
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D I F M Facility Portal</title>
+  <style>
+    /* =========================================================================
+       SELF-CONTAINED MILITARY OLIVE, OBSIDIAN BLACK & GOLD EMBOSSED DESIGN SYSTEM
+       Zero external CDN dependencies so full theme renders 100% reliably
+       ========================================================================= */
+    :root {
+      --obsidian-950: #070806;
+      --obsidian-900: #0d0f0b;
+      --obsidian-800: #161813;
+      --olive-950: #14190d;
+      --olive-900: #1f2615;
+      --olive-800: #2d371f;
+      --olive-700: #3d4a2b;
+      --olive-600: #4e5d38;
+      --gold-300: #f5d98e;
+      --gold-400: #e5be60;
+      --gold-500: #c99e38;
+      --gold-600: #a37b22;
+      --gold-700: #7a5a14;
+      --stone-100: #f5f5f4;
+      --stone-200: #e7e5e4;
+      --stone-300: #d6d3d1;
+      --stone-400: #a8a29e;
+      --stone-500: #78716c;
+      --amber-300: #fcd34d;
+      --amber-500: #f59e0b;
+      --blue-950: #0f172a;
+      --blue-900: #1e3a8a;
+      --blue-800: #1d4ed8;
+      --blue-700: #2563eb;
+      --blue-200: #bfdbfe;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--obsidian-900);
+      color: var(--stone-200);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--gold-500);
+      color: var(--obsidian-950);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .animate-pulse {
+      animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Tactical Military Olive, Black & Gold Grid Background */
+    .bg-tactical-grid {
+      background-color: #0b0d09;
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(61, 74, 43, 0.42), transparent 65%),
+        radial-gradient(circle at 85% 85%, rgba(201, 158, 56, 0.10), transparent 50%),
+        linear-gradient(to right, rgba(229, 190, 96, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(229, 190, 96, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Gold Embossed Metallic Typography & Surfaces */
+    .gold-emboss-text {
+      background: linear-gradient(180deg, #fae4a6 0%, #e5be60 45%, #b58927 80%, #f3d589 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--gold-300);
+      filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.9)) drop-shadow(0px -1px 0px rgba(255, 240, 190, 0.25));
+    }
+
+    .gold-emboss-subtext {
+      color: #e5be60;
+      text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.95), 0px -0.5px 0px rgba(255, 236, 179, 0.3);
+    }
+
+    .gold-emboss-card {
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(245, 217, 142, 0.35),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(201, 158, 56, 0.48);
+    }
+
+    .gold-emboss-plate {
+      background: linear-gradient(145deg, #2d371f 0%, #192011 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(245, 217, 142, 0.35),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.85),
+        0 4px 10px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(201, 158, 56, 0.55);
+    }
+
+    .gold-emboss-btn {
+      background: linear-gradient(180deg, #e8c368 0%, #c99e38 55%, #9e761c 100%);
+      color: #0d0f0b;
+      text-shadow: 0 1px 0 rgba(255, 243, 205, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 220, 0.75),
+        inset 0 -2px 2px rgba(82, 59, 10, 0.65),
+        0 6px 16px rgba(0, 0, 0, 0.7);
+      border: 1px solid #f5d98e;
+      transition: all 0.2s ease;
+    }
+
+    .gold-emboss-btn:hover {
+      background: linear-gradient(180deg, #f3d27a 0%, #d4a840 55%, #ab8121 100%);
+      transform: translateY(-1px);
+    }
+
+    .gold-emboss-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       LOCK SCREEN STYLES
+       ========================================================================= */
+    #lockScreen {
+      min-height: 100vh;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .corner-marker-left,
+    .corner-marker-right {
+      display: none;
+      position: absolute;
+      top: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+    }
+
+    @media (min-width: 640px) {
+      .corner-marker-left {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        left: 1.5rem;
+        color: rgba(229, 190, 96, 0.85);
+        text-transform: uppercase;
+      }
+      .corner-marker-right {
+        display: block;
+        right: 1.5rem;
+        color: rgba(229, 190, 96, 0.75);
+      }
+    }
+
+    .status-dot-gold {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background-color: var(--gold-400);
+      box-shadow: 0 0 8px var(--gold-400);
+      display: inline-block;
+    }
+
+    #lockCard {
+      width: 100%;
+      max-width: 28rem;
+      background: linear-gradient(180deg, var(--olive-900) 0%, var(--obsidian-800) 50%, var(--obsidian-950) 100%);
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .lock-banner {
+      background: linear-gradient(180deg, var(--olive-800) 0%, var(--olive-950) 100%);
+      padding: 2rem 1.5rem 1.75rem;
+      text-align: center;
+      border-bottom: 2px solid rgba(201, 158, 56, 0.85);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .lock-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .lock-logo-box {
+      padding: 0.75rem;
+      border-radius: 1rem;
+    }
+
+    .lock-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .lock-subtitle {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+      font-weight: 600;
+    }
+
+    .lock-body {
+      padding: 1.75rem 2rem;
+      background: linear-gradient(180deg, rgba(20, 25, 13, 0.92) 0%, var(--obsidian-950) 100%);
+    }
+
+    .lock-status-box {
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+    }
+
+    .lock-icon-badge {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 0.75rem;
+      background-color: var(--obsidian-950);
+      border: 1px solid rgba(201, 158, 56, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 1px rgba(245, 217, 142, 0.3);
+    }
+
+    .badge-locked-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.25rem;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: var(--obsidian-950);
+      color: var(--gold-300);
+      border: 1px solid rgba(201, 158, 56, 0.5);
+    }
+
+    .auth-req-tag {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: rgba(229, 190, 96, 0.75);
+      margin-left: 0.5rem;
+    }
+
+    .lock-status-heading {
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-top: 0.3rem;
+    }
+
+    .lock-status-desc {
+      font-size: 0.75rem;
+      color: rgba(214, 211, 209, 0.85);
+      margin-top: 0.15rem;
+    }
+
+    #loginError {
+      margin-bottom: 1.25rem;
+      background-color: var(--obsidian-950);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-left: 4px solid #ef4444;
+      color: #fca5a5;
+      padding: 0.875rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .input-wrap {
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
+
+    .input-icon-left {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      padding-left: 0.875rem;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      color: var(--gold-400);
+    }
+
+    #portalPassword {
+      width: 100%;
+      padding: 0.75rem 2.75rem 0.75rem 2.5rem;
+      background-color: var(--obsidian-950);
+      border: 1px solid rgba(201, 158, 56, 0.55);
+      border-radius: 0.75rem;
+      color: var(--gold-300);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
+      transition: all 0.2s ease;
+    }
+
+    #portalPassword::placeholder {
+      color: var(--stone-500);
+    }
+
+    #portalPassword:focus {
+      outline: none;
+      border-color: var(--gold-400);
+      box-shadow: 0 0 0 2px rgba(229, 190, 96, 0.35), inset 0 2px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    #togglePasswordBtn {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      padding-right: 0.875rem;
+      display: flex;
+      align-items: center;
+      background: transparent;
+      border: none;
+      color: rgba(229, 190, 96, 0.8);
+      cursor: pointer;
+    }
+
+    #togglePasswordBtn:hover {
+      color: var(--gold-300);
+    }
+
+    .unlock-submit-btn {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border-radius: 0.75rem;
+      font-weight: 800;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .lock-footer {
+      background-color: var(--obsidian-950);
+      padding: 0.875rem 1.5rem;
+      border-top: 1px solid rgba(201, 158, 56, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.6875rem;
+      color: rgba(229, 190, 96, 0.8);
+      font-family: var(--font-mono);
+    }
+
+    /* =========================================================================
+       DASHBOARD VIEW & TOP HEADER
+       ========================================================================= */
+    #dashboardView {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .top-header {
+      background: linear-gradient(90deg, var(--obsidian-950) 0%, var(--olive-900) 50%, var(--obsidian-950) 100%);
+      color: #ffffff;
+      border-bottom: 2px solid var(--gold-500);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .container-max {
+      max-width: 80rem;
+      width: 100%;
+      margin: 0 auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container-max {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .container-max {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+
+    .header-inner {
+      padding-top: 0.875rem;
+      padding-bottom: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    .header-logo-plate {
+      padding: 0.375rem;
+      border-radius: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .header-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .header-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 640px) {
+      .header-title {
+        font-size: 1.25rem;
+      }
+    }
+
+    .header-pill {
+      padding: 0.15rem 0.625rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 9999px;
+      background-color: var(--olive-800);
+      color: var(--gold-300);
+      border: 1px solid rgba(201, 158, 56, 0.45);
+    }
+
+    .header-sub {
+      font-size: 0.75rem;
+      color: var(--stone-300);
+      margin-top: 0.15rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-left: auto;
+    }
+
+    @media (min-width: 640px) {
+      .header-actions {
+        margin-left: 0;
+      }
+    }
+
+    .session-badge {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--obsidian-950);
+      border: 1px solid rgba(201, 158, 56, 0.45);
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .session-badge {
+        display: flex;
+      }
+    }
+
+    .btn-print {
+      padding: 0.625rem;
+      border-radius: 0.75rem;
+      background-color: var(--olive-800);
+      color: var(--gold-300);
+      border: 1px solid rgba(201, 158, 56, 0.45);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-print:hover {
+      background-color: var(--olive-700);
+      color: var(--gold-400);
+    }
+
+    .btn-logout {
+      padding: 0.625rem 1rem;
+      border-radius: 0.75rem;
+      background-color: var(--obsidian-950);
+      color: var(--gold-300);
+      border: 1px solid rgba(201, 158, 56, 0.6);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-logout:hover {
+      background-color: #450a0a;
+      color: #fecaca;
+      border-color: rgba(239, 68, 68, 0.75);
+    }
+
+    /* =========================================================================
+       DASHBOARD GRID (LEFT SIDEBAR + RIGHT STATEMENT PANELS)
+       ========================================================================= */
+    .dashboard-main {
+      padding-top: 1.75rem;
+      padding-bottom: 2.25rem;
+      flex: 1;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 2rem;
+      }
+      .sidebar-col {
+        grid-column: span 3 / span 3;
+      }
+      .content-col {
+        grid-column: span 9 / span 9;
+      }
+    }
+
+    .sidebar-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .sidebar-card {
+      background-color: var(--obsidian-800);
+      border-radius: 1rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(201, 158, 56, 0.42);
+      overflow: hidden;
+    }
+
+    .sidebar-card-header {
+      padding: 1rem 1.25rem;
+      background: linear-gradient(90deg, var(--olive-900) 0%, var(--obsidian-950) 100%);
+      border-bottom: 1px solid rgba(201, 158, 56, 0.3);
+    }
+
+    .sidebar-kicker {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-400);
+    }
+
+    .sidebar-heading {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--stone-100);
+      margin-top: 0.15rem;
+    }
+
+    .nav-list {
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .nav-tab-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.875rem 1rem;
+      border-radius: 0.75rem;
+      text-align: left;
+      font-size: 0.875rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-tab-inactive {
+      background: transparent;
+      color: var(--stone-300);
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .nav-tab-inactive:hover {
+      background-color: rgba(31, 38, 21, 0.55);
+    }
+
+    .nav-tab-active {
+      background: linear-gradient(90deg, var(--olive-700) 0%, var(--olive-900) 100%);
+      color: var(--gold-300);
+      font-weight: 700;
+      border: 1px solid rgba(229, 190, 96, 0.72);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-tab-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-icon-box {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.5rem;
+      background-color: var(--obsidian-950);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-tab-active .nav-icon-box {
+      border: 1px solid rgba(201, 158, 56, 0.55);
+      color: var(--gold-400);
+    }
+
+    .nav-tab-inactive .nav-icon-box {
+      border: 1px solid rgba(201, 158, 56, 0.3);
+      color: rgba(229, 190, 96, 0.8);
+    }
+
+    .registry-card {
+      background: linear-gradient(180deg, var(--olive-900) 0%, var(--obsidian-950) 100%);
+      border: 1px solid rgba(201, 158, 56, 0.42);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.55);
+    }
+
+    .registry-title {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      color: var(--gold-400);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .registry-text {
+      font-size: 0.75rem;
+      color: var(--stone-300);
+      line-height: 1.6;
+    }
+
+    .registry-footer {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(201, 158, 56, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.6875rem;
+      font-family: var(--font-mono);
+      color: var(--gold-300);
+    }
+
+    /* =========================================================================
+       STATEMENT PANELS
+       ========================================================================= */
+    .tab-panel {
+      background-color: var(--obsidian-800);
+      border-radius: 1rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(201, 158, 56, 0.48);
+      overflow: hidden;
+    }
+
+    .statement-header {
+      background: linear-gradient(90deg, var(--olive-900) 0%, var(--olive-800) 50%, var(--obsidian-900) 100%);
+      padding: 1.5rem 1.75rem;
+      border-bottom: 1px solid rgba(201, 158, 56, 0.42);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .statement-header {
+        flex-direction: row;
+        align-items: center;
+        padding: 1.5rem 2rem;
+      }
+      .statement-header-right {
+        text-align: right;
+      }
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem;
+      margin-bottom: 0.375rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.625rem;
+      border-radius: 0.375rem;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: var(--obsidian-950);
+      color: var(--gold-300);
+      border: 1px solid rgba(201, 158, 56, 0.5);
+    }
+
+    .ref-code {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: rgba(245, 217, 142, 0.82);
+    }
+
+    .statement-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    @media (min-width: 640px) {
+      .statement-title {
+        font-size: 1.55rem;
+      }
+    }
+
+    .header-meta-label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      color: rgba(229, 190, 96, 0.85);
+    }
+
+    .header-meta-value {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .header-meta-sub {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--gold-300);
+      margin-top: 0.15rem;
+    }
+
+    .statement-body {
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .statement-body {
+        padding: 2rem;
+      }
+    }
+
+    /* Metric Grid */
+    .metrics-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .metrics-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .metrics-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .metrics-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .metrics-grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .metric-card-olive {
+      background-color: rgba(31, 38, 21, 0.75);
+      border: 1px solid rgba(201, 158, 56, 0.42);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .metric-card-dark {
+      background-color: rgba(7, 8, 6, 0.92);
+      border: 1px solid rgba(201, 158, 56, 0.32);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+    }
+
+    .metric-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-400);
+    }
+
+    .metric-value-lg {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 0.375rem;
+      line-height: 1.2;
+    }
+
+    .metric-value-gold {
+      color: var(--gold-300);
+    }
+
+    .metric-sub {
+      font-size: 0.75rem;
+      color: var(--stone-300);
+      margin-top: 0.25rem;
+      font-weight: 500;
+    }
+
+    /* Main Statement Ledger Table */
+    .ledger-wrap {
+      border: 1px solid rgba(201, 158, 56, 0.42);
+      border-radius: 0.75rem;
+      overflow-x: auto;
+    }
+
+    .ledger-table {
+      width: 100%;
+      text-align: left;
+      border-collapse: collapse;
+    }
+
+    .ledger-table thead tr {
+      background: linear-gradient(90deg, var(--olive-900) 0%, var(--obsidian-950) 100%);
+      color: var(--gold-300);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid rgba(201, 158, 56, 0.42);
+    }
+
+    .ledger-table th {
+      padding: 0.875rem 1.25rem;
+      font-weight: 600;
+    }
+
+    .ledger-table tbody {
+      font-size: 0.875rem;
+      background-color: rgba(13, 15, 11, 0.78);
+    }
+
+    .ledger-table tbody tr {
+      border-bottom: 1px solid rgba(201, 158, 56, 0.2);
+      transition: background-color 0.15s ease;
+    }
+
+    .ledger-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-table tbody tr:hover {
+      background-color: rgba(31, 38, 21, 0.35);
+    }
+
+    .ledger-table td {
+      padding: 1rem 1.25rem;
+      vertical-align: top;
+    }
+
+    .td-label {
+      font-weight: 600;
+      color: rgba(245, 217, 142, 0.92);
+      width: 34%;
+    }
+
+    .location-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--olive-800);
+      color: var(--gold-300);
+      border: 1px solid rgba(201, 158, 56, 0.45);
+    }
+
+    /* =========================================================================
+       PAYMENT HISTORY INTERACTIVE LINK & BLUE/WHITE TABLE
+       ========================================================================= */
+    .history-trigger-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.25rem;
+    }
+
+    .payment-history-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 0.75rem;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-decoration: none;
+      border: 1px solid #93c5fd;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.45);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .payment-history-link:hover {
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      transform: translateY(-1px);
+    }
+
+    .payment-history-link .link-text {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .chevron-rotate {
+      transform: rotate(180deg);
+    }
+
+    /* Blue and White Striped Payment History Ledger */
+    .bw-history-card {
+      border-radius: 0.85rem;
+      overflow: hidden;
+      border: 2px solid #1d4ed8;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.75);
+      background-color: #ffffff;
+    }
+
+    .bw-history-header {
+      background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 100%);
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      color: #ffffff;
+    }
+
+    .bw-history-title {
+      font-size: 0.875rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .bw-history-badge {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      background-color: rgba(15, 23, 42, 0.65);
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.375rem;
+      border: 1px solid rgba(191, 219, 254, 0.5);
+      color: #dbeafe;
+    }
+
+    .bw-table-scroll {
+      overflow-x: auto;
+    }
+
+    .bw-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+
+    .bw-table thead tr {
+      background-color: #1e40af;
+      color: #ffffff;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid #1d4ed8;
+    }
+
+    .bw-table th {
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+    }
+
+    .bw-table td {
+      padding: 0.78rem 1rem;
+      border-bottom: 1px solid #bfdbfe;
+    }
+
+    /* Alternating Blue and White Rows */
+    .bw-row-blue {
+      background-color: #dbeafe;
+      color: #0f172a;
+    }
+
+    .bw-row-white {
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+
+    .bw-row-blue:hover {
+      background-color: #bfdbfe;
+    }
+
+    .bw-row-white:hover {
+      background-color: #eff6ff;
+    }
+
+    .bw-table tfoot tr {
+      background-color: #0f172a;
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .bw-table tfoot td {
+      padding: 0.9rem 1rem;
+      border-bottom: none;
+    }
+
+    /* Notice / Disclaimer Banners */
+    .notice-banner {
+      background-color: var(--obsidian-950);
+      border: 1px solid rgba(201, 158, 56, 0.38);
+      border-left: 4px solid var(--gold-400);
+      padding: 1.15rem 1.25rem;
+      border-radius: 0 0.75rem 0.75rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+    }
+
+    .notice-banner-amber {
+      border-left-color: var(--amber-500);
+    }
+
+    .notice-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-300);
+    }
+
+    .notice-lead {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-top: 0.25rem;
+    }
+
+    .notice-sub {
+      font-size: 0.8125rem;
+      color: var(--stone-300);
+      margin-top: 0.35rem;
+      line-height: 1.55;
+    }
+
+    /* =========================================================================
+       INSTITUTIONAL FOOTER
+       ========================================================================= */
+    .site-footer {
+      background-color: var(--obsidian-950);
+      color: var(--stone-300);
+      border-top: 1px solid rgba(201, 158, 56, 0.38);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(201, 158, 56, 0.22);
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .footer-right {
+        text-align: right;
+      }
+    }
+
+    .footer-bottom {
+      padding-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--stone-500);
+    }
+
+    @media (min-width: 640px) {
+      .footer-bottom {
+        flex-direction: row;
+      }
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    .text-gold-300 { color: var(--gold-300); }
+    .text-gold-400 { color: var(--gold-400); }
+    .text-amber-300 { color: var(--amber-300); }
+    .text-white { color: #ffffff; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .tab-panel { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-obsidian-900">
+
+  <!-- =====================================================================
+       VIEW 1: LOCK-SCREEN LOGIN PORTAL (MILITARY OLIVE, BLACK & GOLD EMBOSSED)
+       ===================================================================== -->
+  <main id="lockScreen" class="bg-tactical-grid">
+    
+    <!-- Decorative subtle corner security markers -->
+    <div class="corner-marker-left">
+      <span class="status-dot-gold animate-pulse"></span>
+      <span>Terminal Locked • Restricted Zone</span>
+    </div>
+    <div class="corner-marker-right">
+      SEC-LVL: INSTITUTIONAL // DIFM-HQ
+    </div>
+
+    <!-- Main Lock Card -->
+    <div id="lockCard" class="gold-emboss-card">
+      
+      <!-- Top Institutional Banner -->
+      <div class="lock-banner">
+        <!-- Custom Affordable Housing Logo with Gold Embossed Olive Leaves on Either Side -->
+        <div class="lock-logo-wrap">
+          <div class="gold-emboss-plate lock-logo-box">
+            <svg width="112" height="64" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="D I F M Affordable Housing Logo">
+              <defs>
+                <linearGradient id="goldLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fae4a6"/>
+                  <stop offset="50%" stop-color="#d4a742"/>
+                  <stop offset="100%" stop-color="#966e18"/>
+                </linearGradient>
+                <linearGradient id="goldRoofGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0c2"/>
+                  <stop offset="50%" stop-color="#e5be60"/>
+                  <stop offset="100%" stop-color="#a37b22"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Left Olive Branch & Leaves -->
+              <g stroke="url(#goldLeafGrad)" stroke-width="2.5" stroke-linecap="round">
+                <path d="M68 96 C46 84, 34 62, 38 32" fill="none"/>
+              </g>
+              <g fill="url(#goldLeafGrad)">
+                <path d="M44 82 C30 82, 24 72, 34 66 C41 62, 46 72, 44 82 Z"/>
+                <path d="M36 65 C22 61, 20 49, 31 46 C38 44, 40 55, 36 65 Z"/>
+                <path d="M35 47 C23 40, 25 28, 36 28 C43 28, 41 39, 35 47 Z"/>
+                <path d="M54 87 C56 74, 66 69, 70 78 C73 85, 63 89, 54 87 Z"/>
+                <path d="M44 71 C48 58, 59 55, 61 64 C63 71, 53 74, 44 71 Z"/>
+                <path d="M40 53 C46 41, 57 40, 57 49 C57 56, 48 57, 40 53 Z"/>
+                <path d="M38 32 C35 20, 44 13, 49 21 C52 27, 45 32, 38 32 Z"/>
+              </g>
+              <circle cx="48" cy="79" r="3" fill="#fff0c2"/>
+              <circle cx="42" cy="59" r="3" fill="#fff0c2"/>
+
+              <!-- Right Olive Branch & Leaves -->
+              <g stroke="url(#goldLeafGrad)" stroke-width="2.5" stroke-linecap="round">
+                <path d="M152 96 C174 84, 186 62, 182 32" fill="none"/>
+              </g>
+              <g fill="url(#goldLeafGrad)">
+                <path d="M176 82 C190 82, 196 72, 186 66 C179 62, 174 72, 176 82 Z"/>
+                <path d="M184 65 C198 61, 200 49, 189 46 C182 44, 180 55, 184 65 Z"/>
+                <path d="M185 47 C197 40, 195 28, 184 28 C177 28, 179 39, 185 47 Z"/>
+                <path d="M166 87 C164 74, 154 69, 150 78 C147 85, 157 89, 166 87 Z"/>
+                <path d="M176 71 C172 58, 161 55, 159 64 C157 71, 167 74, 176 71 Z"/>
+                <path d="M180 53 C174 41, 163 40, 163 49 C163 56, 172 57, 180 53 Z"/>
+                <path d="M182 32 C185 20, 176 13, 171 21 C168 27, 175 32, 182 32 Z"/>
+              </g>
+              <circle cx="172" cy="79" r="3" fill="#fff0c2"/>
+              <circle cx="178" cy="59" r="3" fill="#fff0c2"/>
+
+              <!-- Central Affordable Housing Emblem -->
+              <path d="M72 54 L110 24 L148 54" stroke="url(#goldRoofGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M81 56 L110 33 L139 56" stroke="#fae4a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+              <path d="M131 38 V28 H138 V43" fill="url(#goldRoofGrad)"/>
+              <path d="M84 55 V88 H136 V55" fill="#14190d" stroke="url(#goldRoofGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="103" y="67" width="14" height="21" rx="2" fill="url(#goldRoofGrad)"/>
+              <rect x="90" y="61" width="8" height="8" rx="1" fill="#fae4a6"/>
+              <rect x="122" y="61" width="8" height="8" rx="1" fill="#fae4a6"/>
+              <line x1="74" y1="89" x2="146" y2="89" stroke="url(#goldRoofGrad)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="lock-title gold-emboss-text">
+          D I F M Facility Portal
+        </h1>
+        <p class="lock-subtitle gold-emboss-subtext">
+          Affordable Housing &amp; Estate Administration
+        </p>
+      </div>
+
+      <!-- Lock Status & Login Form -->
+      <div class="lock-body">
+        <div class="gold-emboss-plate lock-status-box">
+          <div class="lock-icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e5be60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div>
+            <div>
+              <span class="badge-locked-pill">Locked</span>
+              <span class="auth-req-tag">AUTH-REQ</span>
+            </div>
+            <p class="lock-status-heading gold-emboss-subtext">
+              Password required, otherwise access is restricted.
+            </p>
+            <p class="lock-status-desc">
+              Authorized facility credentials are mandatory to inspect account statements.
+            </p>
+          </div>
+        </div>
+
+        <!-- Error Message Banner -->
+        <div id="loginError" class="hidden" role="alert">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <div>
+            <p style="font-weight:700; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.04em; color:#fca5a5;">Access Restricted: Invalid Password</p>
+            <p style="font-size:0.75rem; color:rgba(254,202,202,0.85); margin-top:2px;">Please enter the exact lowercase access key to unlock the portal.</p>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+          <div>
+            <label for="portalPassword" class="form-label gold-emboss-subtext">
+              Portal Access Password
+            </label>
+            <div class="input-wrap">
+              <div class="input-icon-left" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+                </svg>
+              </div>
+              <input
+                type="password"
+                id="portalPassword"
+                name="portalPassword"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Enter lowercase access password..."
+                required
+              />
+              <button
+                type="button"
+                id="togglePasswordBtn"
+                aria-label="Toggle password visibility"
+              >
+                <svg id="eyeOpenIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg id="eyeClosedIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="gold-emboss-btn unlock-submit-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d0f0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+            </svg>
+            <span>Unlock Account Dashboard</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Lock Card Footer -->
+      <div class="lock-footer">
+        <span>Encrypted Session</span>
+        <span>D I F M Housing Division</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       VIEW 2: ACCOUNT DASHBOARD (GOLD, BLACK & OLIVE COMBINATION)
+       ===================================================================== -->
+  <div id="dashboardView" class="hidden bg-tactical-grid">
+    
+    <!-- Top Institutional Header -->
+    <header class="top-header no-print">
+      <div class="container-max header-inner">
+        
+        <!-- Left Brand & Logo -->
+        <div class="header-brand">
+          <div class="gold-emboss-plate header-logo-plate">
+            <svg width="74" height="42" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="D I F M Affordable Housing Logo">
+              <path d="M68 96 C46 84, 34 62, 38 32" stroke="#e5be60" stroke-width="2.5" stroke-linecap="round"/>
+              <g fill="#d4a742">
+                <path d="M44 82 C30 82, 24 72, 34 66 C41 62, 46 72, 44 82 Z"/>
+                <path d="M36 65 C22 61, 20 49, 31 46 C38 44, 40 55, 36 65 Z"/>
+                <path d="M35 47 C23 40, 25 28, 36 28 C43 28, 41 39, 35 47 Z"/>
+                <path d="M54 87 C56 74, 66 69, 70 78 C73 85, 63 89, 54 87 Z"/>
+                <path d="M44 71 C48 58, 59 55, 61 64 C63 71, 53 74, 44 71 Z"/>
+                <path d="M40 53 C46 41, 57 40, 57 49 C57 56, 48 57, 40 53 Z"/>
+                <path d="M38 32 C35 20, 44 13, 49 21 C52 27, 45 32, 38 32 Z"/>
+              </g>
+              <circle cx="48" cy="79" r="3" fill="#fae4a6"/>
+              <circle cx="42" cy="59" r="3" fill="#fae4a6"/>
+              <path d="M152 96 C174 84, 186 62, 182 32" stroke="#e5be60" stroke-width="2.5" stroke-linecap="round"/>
+              <g fill="#d4a742">
+                <path d="M176 82 C190 82, 196 72, 186 66 C179 62, 174 72, 176 82 Z"/>
+                <path d="M184 65 C198 61, 200 49, 189 46 C182 44, 180 55, 184 65 Z"/>
+                <path d="M185 47 C197 40, 195 28, 184 28 C177 28, 179 39, 185 47 Z"/>
+                <path d="M166 87 C164 74, 154 69, 150 78 C147 85, 157 89, 166 87 Z"/>
+                <path d="M176 71 C172 58, 161 55, 159 64 C157 71, 167 74, 176 71 Z"/>
+                <path d="M180 53 C174 41, 163 40, 163 49 C163 56, 172 57, 180 53 Z"/>
+                <path d="M182 32 C185 20, 176 13, 171 21 C168 27, 175 32, 182 32 Z"/>
+              </g>
+              <circle cx="172" cy="79" r="3" fill="#fae4a6"/>
+              <circle cx="178" cy="59" r="3" fill="#fae4a6"/>
+              <path d="M72 54 L110 24 L148 54" stroke="#e5be60" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M81 56 L110 33 L139 56" stroke="#fae4a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+              <path d="M131 38 V28 H138 V43" fill="#e5be60"/>
+              <path d="M84 55 V88 H136 V55" fill="#14190d" stroke="#e5be60" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="103" y="67" width="14" height="21" rx="2" fill="#e5be60"/>
+              <rect x="90" y="61" width="8" height="8" rx="1" fill="#fae4a6"/>
+              <rect x="122" y="61" width="8" height="8" rx="1" fill="#fae4a6"/>
+              <line x1="74" y1="89" x2="146" y2="89" stroke="#e5be60" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="header-title-row">
+              <h1 class="header-title gold-emboss-text">
+                D I F M Facility Portal
+              </h1>
+              <span class="header-pill">Account Dashboard</span>
+            </div>
+            <p class="header-sub">
+              Affordable Housing, Land &amp; Commercial Unit Allotment Registry
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Status & Logout Action -->
+        <div class="header-actions">
+          <div class="session-badge">
+            <span class="status-dot-gold"></span>
+            <span style="color:var(--stone-300); font-weight:500;">Unlocked:</span>
+            <span class="font-mono text-gold-300 font-bold">barbarossa001</span>
+          </div>
+
+          <button type="button" onclick="window.print()" title="Print Current Statement" class="btn-print" aria-label="Print Current Statement">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+          </button>
+
+          <button type="button" id="logoutBtn" class="btn-logout">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e5be60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Logout</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Dashboard Body: Left Navigation Column + Right Statement Screen -->
+    <div class="container-max dashboard-main">
+      <div class="dashboard-grid">
+        
+        <!-- LEFT COLUMN: 3 Menu Items (Land, Flat, Stores) -->
+        <aside class="sidebar-col no-print">
+          <div class="sidebar-card">
+            <div class="sidebar-card-header">
+              <p class="sidebar-kicker">Asset Categories</p>
+              <h2 class="sidebar-heading">Property Portfolio Menu</h2>
+            </div>
+
+            <nav class="nav-list" aria-label="Account Sections">
+              <!-- Menu Item 1: Land -->
+              <button type="button" data-tab="land" class="nav-tab-btn nav-tab-active">
+                <span class="nav-tab-left">
+                  <span class="nav-icon-box" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                      <line x1="8" y1="2" x2="8" y2="18"></line>
+                      <line x1="16" y1="6" x2="16" y2="22"></line>
+                    </svg>
                   </span>
-                  <span class="text-xs font-mono text-gold-300/80">REF: DIFM/LND/8K-01</span>
+                  <span>Land</span>
+                </span>
+                <span style="font-size:0.75rem; opacity:0.85;">&#9656;</span>
+              </button>
+
+              <!-- Menu Item 2: Flat -->
+              <button type="button" data-tab="flat" class="nav-tab-btn nav-tab-inactive">
+                <span class="nav-tab-left">
+                  <span class="nav-icon-box" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                      <path d="M9 22v-4h6v4"></path>
+                      <line x1="8" y1="6" x2="8.01" y2="6"></line>
+                      <line x1="16" y1="6" x2="16.01" y2="6"></line>
+                      <line x1="12" y1="6" x2="12.01" y2="6"></line>
+                      <line x1="8" y1="10" x2="8.01" y2="10"></line>
+                      <line x1="16" y1="10" x2="16.01" y2="10"></line>
+                      <line x1="12" y1="10" x2="12.01" y2="10"></line>
+                      <line x1="8" y1="14" x2="8.01" y2="14"></line>
+                      <line x1="16" y1="14" x2="16.01" y2="14"></line>
+                      <line x1="12" y1="14" x2="12.01" y2="14"></line>
+                    </svg>
+                  </span>
+                  <span>Flat</span>
+                </span>
+                <span style="font-size:0.75rem; opacity:0.5;">&#9656;</span>
+              </button>
+
+              <!-- Menu Item 3: Stores -->
+              <button type="button" data-tab="stores" class="nav-tab-btn nav-tab-inactive">
+                <span class="nav-tab-left">
+                  <span class="nav-icon-box" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                  </span>
+                  <span>Stores</span>
+                </span>
+                <span style="font-size:0.75rem; opacity:0.5;">&#9656;</span>
+              </button>
+            </nav>
+          </div>
+
+          <!-- Quick Institutional Summary Card -->
+          <div class="registry-card">
+            <div class="registry-title">
+              <span>&#9432;</span>
+              <span>Registry Verification</span>
+            </div>
+            <p class="registry-text">
+              All booking amounts, square footage specifications, and lottery schedules displayed on this portal reflect official D I F M Housing ledger records.
+            </p>
+            <div class="registry-footer">
+              <span>LEDGER STATUS</span>
+              <span class="font-bold">ACTIVE / VERIFIED</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT SCREEN: Account Statement Panels -->
+        <section class="content-col">
+
+          <!-- ===============================================================
+               PANEL 1: LAND STATEMENT OF ACCOUNT
+               =============================================================== -->
+          <div id="panel-land" class="tab-panel animate-fade-in">
+            
+            <!-- Statement Header Bar -->
+            <div class="statement-header">
+              <div>
+                <div class="badge-row">
+                  <span class="status-pill">Provisional Booking — Awaiting Lottery</span>
+                  <span class="ref-code">REF: DIFM/LND/8K-01</span>
                 </div>
-                <h2 class="text-xl sm:text-2xl font-extrabold gold-emboss-text">
+                <h2 class="statement-title gold-emboss-text">
                   Statement of Account — Land Booking
                 </h2>
               </div>
-              <div class="sm:text-right">
-                <p class="text-[11px] uppercase tracking-wider font-semibold text-gold-400/80">Giftee Name</p>
-                <p class="text-base font-extrabold text-white">Jaya Biswas</p>
-                <p class="text-xs font-semibold text-gold-300 mt-0.5">Residential Land Plot (8 Katas)</p>
+              <div class="statement-header-right">
+                <p class="header-meta-label">Giftee Name</p>
+                <p class="header-meta-value">Jaya Biswas</p>
+                <p class="header-meta-sub">Residential Land Plot (8 Katas)</p>
               </div>
             </div>
 
             <!-- Statement Body -->
-            <div class="p-6 sm:p-8 space-y-6">
+            <div class="statement-body">
               
               <!-- Primary Financial Metric Boxes -->
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-olive-900/70 border border-gold-500/40 rounded-xl p-5 shadow-inner">
-                  <p class="text-xs font-bold uppercase tracking-wider text-gold-400">Amount Paid (Land Booking)</p>
-                  <p class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5 font-mono">₹1,35,000</p>
-                  <p class="text-xs text-stone-300 mt-1 font-medium">Rupees One Lakh Thirty-Five Thousand</p>
+              <div class="metrics-grid-3">
+                <div class="metric-card-olive">
+                  <p class="metric-kicker">Amount Paid (Land Booking)</p>
+                  <p class="metric-value-lg font-mono">₹1,35,000</p>
+                  <p class="metric-sub">Rupees One Lakh Thirty-Five Thousand</p>
                 </div>
 
-                <div class="bg-obsidian-950/90 border border-gold-500/30 rounded-xl p-5">
-                  <p class="text-xs font-bold uppercase tracking-wider text-gold-400/80">Land Measurement</p>
-                  <p class="text-2xl sm:text-3xl font-extrabold text-gold-300 mt-1.5">8 cottah (+2 cottah if due paid)</p>
-                  <p class="text-xs text-stone-400 mt-1 font-medium">Registered Booking Quantum</p>
+                <div class="metric-card-dark">
+                  <p class="metric-kicker" style="color:rgba(229,190,96,0.85);">Land Measurement</p>
+                  <p class="metric-value-lg metric-value-gold" style="font-size:1.35rem;">8 cottah (+2 cottah if due paid)</p>
+                  <p class="metric-sub" style="color:var(--stone-400);">Registered Booking Quantum</p>
                 </div>
 
-                <div class="bg-olive-900/70 border border-gold-500/40 rounded-xl p-5 shadow-inner">
-                  <p class="text-xs font-bold uppercase tracking-wider text-gold-400">Balance Payment Schedule</p>
-                  <p class="text-lg font-extrabold text-white mt-1.5">Post-Lottery</p>
-                  <p class="text-xs text-stone-300 mt-1 font-medium">Pending amount to be paid after lottery</p>
+                <div class="metric-card-olive">
+                  <p class="metric-kicker">Balance Payment Schedule</p>
+                  <p class="metric-value-lg" style="font-size:1.3rem;">Post-Lottery</p>
+                  <p class="metric-sub">Pending amount to be paid after lottery</p>
                 </div>
               </div>
 
               <!-- Formal Statement Narrative & Ledger Table -->
-              <div class="border border-gold-500/40 rounded-xl overflow-hidden">
-                <table class="w-full text-left border-collapse">
+              <div class="ledger-wrap">
+                <table class="ledger-table">
                   <thead>
-                    <tr class="bg-gradient-to-r from-olive-900 to-obsidian-950 text-gold-300 text-xs uppercase tracking-wider border-b border-gold-500/40">
-                      <th class="py-3.5 px-5 font-semibold">Statement Particular</th>
-                      <th class="py-3.5 px-5 font-semibold">Recorded Details</th>
+                    <tr>
+                      <th>Statement Particular</th>
+                      <th>Recorded Details</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-gold-500/20 text-sm bg-obsidian-900/70">
-                    <tr class="hover:bg-olive-900/30">
-                      <td class="py-4 px-5 font-semibold text-gold-300/90 w-1/3">Giftee Name</td>
-                      <td class="py-4 px-5 text-white font-bold">
-                        Jaya Biswas
-                      </td>
+                  <tbody>
+                    <tr>
+                      <td class="td-label">Giftee Name</td>
+                      <td class="text-white font-bold">Jaya Biswas</td>
                     </tr>
-                    <tr class="hover:bg-olive-900/30">
-                      <td class="py-4 px-5 font-semibold text-gold-300/90 w-1/3">Booking Payment Received</td>
-                      <td class="py-4 px-5 text-stone-200 font-medium">
+                    <tr>
+                      <td class="td-label">Booking Payment Received</td>
+                      <td>
                         Paid for land booking: <span class="font-bold text-gold-300">Rupees 1,35,000</span> for <span class="font-bold text-white">8 cottah highly restricted</span> land.
                       </td>
                     </tr>
-                    <tr class="hover:bg-olive-900/30">
-                      <td class="py-4 px-5 font-semibold text-gold-300/90">Balance / Pending Amount</td>
-                      <td class="py-4 px-5 text-stone-200 font-medium">
+                    <tr>
+                      <td class="td-label">Balance / Pending Amount</td>
+                      <td>
                         Pending amount to be paid after lottery.(34000 2cottah max by 9december.
                       </td>
                     </tr>
-                    <tr class="hover:bg-olive-900/30">
-                      <td class="py-4 px-5 font-semibold text-gold-300/90">Allotment Confirmation Policy</td>
-                      <td class="py-4 px-5 text-stone-200 font-medium">
+                    <tr>
+                      <td class="td-label">Allotment Confirmation Policy</td>
+                      <td>
                         This does not signify a land allotment. Only after lottery, allotment is confirmed.
                       </td>
                     </tr>
-                    <tr class="hover:bg-olive-900/30">
-                      <td class="py-4 px-5 font-semibold text-gold-300/90">Areas to be Considered</td>
-                      <td class="py-4 px-5">
-                        <div class="flex flex-wrap gap-2">
-                          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-olive-800 text-gold-300 border border-gold-500/40">
-                            <i class="fa-solid fa-location-dot text-gold-400"></i> Newtown
-                          </span>
-                          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-olive-800 text-gold-300 border border-gold-500/40">
-                            <i class="fa-solid fa-location-dot text-gold-400"></i> Rajarhat
-                          </span>
-                          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-olive-800 text-gold-300 border border-gold-500/40">
-                            <i class="fa-solid fa-location-dot text-gold-400"></i> Salt Lake
-                          </span>
-                          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-olive-800 text-gold-300 border border-gold-500/40">
-                            <i class="fa-solid fa-location-dot text-gold-400"></i> Greater Kolkata
-                          </span>
+                    <tr>
+                      <td class="td-label">Areas to be Considered</td>
+                      <td>
+                        <div class="location-tags">
+                          <span class="location-pill">&#9679; Newtown</span>
+                          <span class="location-pill">&#9679; Rajarhat</span>
+                          <span class="location-pill">&#9679; Salt Lake</span>
+                          <span class="location-pill">&#9679; Greater Kolkata</span>
                         </div>
                       </td>
                     </tr>
@@ -101,100 +1719,95 @@
               </div>
 
               <!-- Land Payment History Interactive Link -->
-              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="history-trigger-bar no-print">
                 <a
                   href="#landPaymentHistorySection"
                   id="toggleLandHistoryLink"
                   role="button"
                   aria-expanded="false"
-                  class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-sm border border-blue-400/60 shadow-lg transition-all cursor-pointer"
+                  class="payment-history-link"
                 >
-                  <i class="fa-solid fa-clock-rotate-left text-blue-200"></i>
-                  <span class="underline underline-offset-4">Payment History</span>
-                  <i id="landHistoryChevron" class="fa-solid fa-chevron-down text-xs text-blue-200 transition-transform duration-200"></i>
+                  <span>&#128197;</span>
+                  <span class="link-text">Payment History</span>
+                  <span id="landHistoryChevron" style="font-size:0.75rem; transition:transform 0.2s ease;">&#9660;</span>
                 </a>
-                <span class="text-xs font-mono text-gold-300/80">Giftee: Jaya Biswas • 8 Recorded Installments</span>
+                <span class="ref-code">Giftee: Jaya Biswas • 8 Installments (Dec 2025 – 01.12.2026)</span>
               </div>
 
               <!-- Land Payment History Table (Blue and White Colored Rows) -->
-              <div id="landPaymentHistorySection" class="hidden animate-fade-in rounded-xl overflow-hidden border-2 border-blue-800 shadow-2xl bg-white">
-                <div class="bg-blue-900 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-white">
-                  <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-receipt text-blue-200"></i>
-                    <h3 class="text-sm font-extrabold uppercase tracking-wider">
-                      Land Payment History — Giftee: Jaya Biswas
-                    </h3>
+              <div id="landPaymentHistorySection" class="hidden animate-fade-in bw-history-card">
+                <div class="bw-history-header">
+                  <div class="bw-history-title">
+                    <span>Land Payment History — Giftee: Jaya Biswas</span>
                   </div>
-                  <span class="text-xs font-mono bg-blue-950/70 px-2.5 py-1 rounded border border-blue-400/40 text-blue-100">
-                    Dec 2025 – 01.12.2026 (8 Payments)
-                  </span>
+                  <span class="bw-history-badge">8 Payments (Dec 2025 – 01.12.2026)</span>
                 </div>
-                <div class="overflow-x-auto">
-                  <table class="w-full text-left border-collapse text-sm">
+                <div class="bw-table-scroll">
+                  <table class="bw-table">
                     <thead>
-                      <tr class="bg-blue-800 text-white text-xs uppercase tracking-wider border-b border-blue-700">
-                        <th class="py-3 px-4 font-bold w-16 text-center">Sl.</th>
-                        <th class="py-3 px-4 font-bold">Payment Date</th>
-                        <th class="py-3 px-4 font-bold">Particulars / Giftee</th>
-                        <th class="py-3 px-4 font-bold text-right">Amount (₹)</th>
+                      <tr>
+                        <th style="width:4rem; text-align:center;">Sl.</th>
+                        <th>Payment Date</th>
+                        <th>Particulars / Giftee</th>
+                        <th style="text-align:right;">Amount (₹)</th>
                       </tr>
                     </thead>
-                    <tbody class="font-medium">
-                      <tr class="bg-blue-100 text-blue-950 border-b border-blue-200">
-                        <td class="py-3 px-4 text-center font-bold">01</td>
-                        <td class="py-3 px-4 font-mono font-semibold">14 Dec 2025</td>
-                        <td class="py-3 px-4">Land Booking Installment — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-bold">8,000.00</td>
+                    <tbody>
+                      <tr class="bw-row-blue">
+                        <td style="text-align:center; font-weight:700;">01</td>
+                        <td class="font-mono font-bold">14 Dec 2025</td>
+                        <td>Land Booking Installment — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-bold" style="text-align:right;">8,500.00</td>
                       </tr>
-                      <tr class="bg-white text-slate-900 border-b border-blue-200">
-                        <td class="py-3 px-4 text-center font-bold text-blue-900">02</td>
-                        <td class="py-3 px-4 font-mono font-semibold">22 Jan 2026</td>
-                        <td class="py-3 px-4">Land Booking Installment — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-bold">9,500.00</td>
+                      <tr class="bw-row-white">
+                        <td style="text-align:center; font-weight:700; color:#1e3a8a;">02</td>
+                        <td class="font-mono font-bold">19 Jan 2026</td>
+                        <td>Land Booking Installment — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-bold" style="text-align:right;">9,000.00</td>
                       </tr>
-                      <tr class="bg-blue-100 text-blue-950 border-b border-blue-200">
-                        <td class="py-3 px-4 text-center font-bold">03</td>
-                        <td class="py-3 px-4 font-mono font-semibold">11 Mar 2026</td>
-                        <td class="py-3 px-4">Land Booking Installment — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-bold">7,500.00</td>
+                      <tr class="bw-row-blue">
+                        <td style="text-align:center; font-weight:700;">03</td>
+                        <td class="font-mono font-bold">27 Feb 2026</td>
+                        <td>Land Booking Installment — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-bold" style="text-align:right;">7,500.00</td>
                       </tr>
-                      <tr class="bg-white text-slate-900 border-b border-blue-200">
-                        <td class="py-3 px-4 text-center font-bold text-blue-900">04</td>
-                        <td class="py-3 px-4 font-mono font-semibold">19 May 2026</td>
-                        <td class="py-3 px-4">Land Booking Installment — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-bold">10,000.00</td>
+                      <tr class="bw-row-white">
+                        <td style="text-align:center; font-weight:700; color:#1e3a8a;">04</td>
+                        <td class="font-mono font-bold">16 Apr 2026</td>
+                        <td>Land Booking Installment — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-bold" style="text-align:right;">10,000.00</td>
                       </tr>
-                      <tr class="bg-blue-100 text-blue-950 border-b border-blue-200">
-                        <td class="py-3 px-4 text-center font-bold">05</td>
-                        <td class="py-3 px-4 font-mono font-semibold">08 Jul 2026</td>
-                        <td class="py-3 px-4">Land Booking Installment — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-bold">8,500.00</td>
+                      <tr class="bw-row-blue">
+                        <td style="text-align:center; font-weight:700;">05</td>
+                        <td class="font-mono font-bold">08 Jun 2026</td>
+                        <td>Land Booking Installment — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-bold" style="text-align:right;">8,000.00</td>
                       </tr>
-                      <tr class="bg-white text-slate-900 border-b border-blue-200">
-                        <td class="py-3 px-4 text-center font-bold text-blue-900">06</td>
-                        <td class="py-3 px-4 font-mono font-semibold">27 Aug 2026</td>
-                        <td class="py-3 px-4">Land Booking Installment — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-bold">9,000.00</td>
+                      <tr class="bw-row-white">
+                        <td style="text-align:center; font-weight:700; color:#1e3a8a;">06</td>
+                        <td class="font-mono font-bold">22 Aug 2026</td>
+                        <td>Land Booking Installment — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-bold" style="text-align:right;">9,500.00</td>
                       </tr>
-                      <tr class="bg-blue-100 text-blue-950 border-b border-blue-200">
-                        <td class="py-3 px-4 text-center font-bold">07</td>
-                        <td class="py-3 px-4 font-mono font-semibold">15 Oct 2026</td>
-                        <td class="py-3 px-4">Land Booking Installment — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-bold">7,500.00</td>
+                      <tr class="bw-row-blue">
+                        <td style="text-align:center; font-weight:700;">07</td>
+                        <td class="font-mono font-bold">15 Oct 2026</td>
+                        <td>Land Booking Installment — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-bold" style="text-align:right;">7,500.00</td>
                       </tr>
-                      <tr class="bg-white text-slate-900 border-b border-blue-300">
-                        <td class="py-3 px-4 text-center font-bold text-blue-900">08</td>
-                        <td class="py-3 px-4 font-mono font-bold text-blue-900">01 Dec 2026</td>
-                        <td class="py-3 px-4 font-semibold">Final Land Booking Tranche (01.12.2026) — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-extrabold text-blue-950">75,000.00</td>
+                      <tr class="bw-row-white">
+                        <td style="text-align:center; font-weight:700; color:#1e3a8a;">08</td>
+                        <td class="font-mono font-bold" style="color:#1e3a8a;">01 Dec 2026</td>
+                        <td style="font-weight:700;">Final Land Booking Tranche (01.12.2026) — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-extrabold" style="text-align:right; color:#1e3a8a;">75,000.00</td>
                       </tr>
                     </tbody>
                     <tfoot>
-                      <tr class="bg-blue-950 text-white font-extrabold">
-                        <td colspan="3" class="py-3.5 px-4 uppercase tracking-wider text-xs sm:text-sm">
+                      <tr>
+                        <td colspan="3" style="text-transform:uppercase; letter-spacing:0.05em; font-size:0.8125rem;">
                           Total Land Payment Received (All 8 Dates)
                         </td>
-                        <td class="py-3.5 px-4 text-right font-mono text-base text-amber-300">
+                        <td class="font-mono" style="text-align:right; font-size:1rem; color:#fcd34d;">
                           ₹ 1,35,000.00
                         </td>
                       </tr>
@@ -204,178 +1817,183 @@
               </div>
 
               <!-- Mandatory Allotment Disclaimer Banner -->
-<!-- ... existing code ... -->
-            <!-- Statement Header Bar -->
-            <div class="bg-gradient-to-r from-olive-900 via-olive-800 to-obsidian-900 px-6 sm:px-8 py-6 border-b border-gold-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <div class="flex items-center gap-2.5 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-obsidian-950 text-gold-300 border border-gold-500/50">
-                    <i class="fa-solid fa-calendar-check mr-1 text-gold-400"></i> Lottery Scheduled: July 2027
-                  </span>
-                  <span class="text-xs font-mono text-gold-300/80">REF: DIFM/FLT/1180-DS</span>
+              <div class="notice-banner">
+                <span style="color:var(--gold-400); font-size:1.15rem; flex-shrink:0;">&#9888;</span>
+                <div>
+                  <h3 class="notice-title">Important Allotment Notice</h3>
+                  <p class="notice-lead">
+                    This does not signify a land allotment. Only after lottery, allotment is confirmed.
+                  </p>
+                  <p class="notice-sub">
+                    Designated zones under consideration for lottery draw: <strong class="text-gold-300">Newtown, Rajarhat, Salt Lake, and Greater Kolkata</strong>. Pending balance is payable strictly upon formal lottery allotment.
+                  </p>
                 </div>
-                <h2 class="text-xl sm:text-2xl font-extrabold gold-emboss-text">
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               PANEL 2: FLAT STATEMENT OF ACCOUNT
+               =============================================================== -->
+          <div id="panel-flat" class="tab-panel hidden animate-fade-in">
+            
+            <!-- Statement Header Bar -->
+            <div class="statement-header">
+              <div>
+                <div class="badge-row">
+                  <span class="status-pill">Lottery Scheduled: July 2027</span>
+                  <span class="ref-code">REF: DIFM/FLT/1180-DS</span>
+                </div>
+                <h2 class="statement-title gold-emboss-text">
                   Statement of Account — Civil Housing Flat
                 </h2>
               </div>
-              <div class="sm:text-right">
-                <p class="text-[11px] uppercase tracking-wider font-semibold text-gold-400/80">Applicant / Giftee</p>
-                <p class="text-base font-extrabold text-white">D. Shukla</p>
-                <p class="text-xs font-bold text-gold-300 mt-0.5">Giftee: Jaya Biswas</p>
+              <div class="statement-header-right">
+                <p class="header-meta-label">Applicant / Giftee</p>
+                <p class="header-meta-value">D. Shukla</p>
+                <p class="header-meta-sub">Giftee: Jaya Biswas</p>
               </div>
             </div>
 
             <!-- Statement Body -->
-            <div class="p-6 sm:p-8 space-y-6">
+            <div class="statement-body">
               
               <!-- Key Metrics Grid -->
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-olive-900/70 border border-gold-500/40 rounded-xl p-5 shadow-inner">
-                  <p class="text-xs font-bold uppercase tracking-wider text-gold-400">Booking Amount Received</p>
-                  <p class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5 font-mono">₹4,95,000</p>
-                  <p class="text-xs text-stone-300 mt-1 font-medium">Rupees Four Lakhs Ninety-Five Thousand</p>
+              <div class="metrics-grid-3">
+                <div class="metric-card-olive">
+                  <p class="metric-kicker">Booking Amount Received</p>
+                  <p class="metric-value-lg font-mono">₹4,95,000</p>
+                  <p class="metric-sub">Rupees Four Lakhs Ninety-Five Thousand</p>
                 </div>
 
-                <div class="bg-obsidian-950/90 border border-gold-500/30 rounded-xl p-5">
-                  <p class="text-xs font-bold uppercase tracking-wider text-gold-400/80">Civil Housing Flat Area</p>
-                  <p class="text-2xl sm:text-3xl font-extrabold text-gold-300 mt-1.5">1,180 <span class="text-base font-bold text-stone-300">sq. ft.</span></p>
-                  <p class="text-xs text-stone-400 mt-1 font-medium">Registered Flat Specification</p>
+                <div class="metric-card-dark">
+                  <p class="metric-kicker" style="color:rgba(229,190,96,0.85);">Civil Housing Flat Area</p>
+                  <p class="metric-value-lg metric-value-gold">1,180 <span style="font-size:1rem; color:var(--stone-300);">sq. ft.</span></p>
+                  <p class="metric-sub" style="color:var(--stone-400);">Registered Flat Specification</p>
                 </div>
 
-                <div class="bg-olive-900/70 border border-gold-500/40 rounded-xl p-5 shadow-inner">
-                  <p class="text-xs font-bold uppercase tracking-wider text-gold-400">Lottery Schedule</p>
-                  <p class="text-2xl font-extrabold text-white mt-1.5">July 2027</p>
-                  <p class="text-xs text-stone-300 mt-1 font-medium">Official Draw Conduct Window</p>
+                <div class="metric-card-olive">
+                  <p class="metric-kicker">Lottery Schedule</p>
+                  <p class="metric-value-lg" style="font-size:1.5rem;">July 2027</p>
+                  <p class="metric-sub">Official Draw Conduct Window</p>
                 </div>
               </div>
 
               <!-- Formal Statement Ledger Table -->
-              <div class="border border-gold-500/40 rounded-xl overflow-hidden">
-                <table class="w-full text-left border-collapse">
+              <div class="ledger-wrap">
+                <table class="ledger-table">
                   <thead>
-                    <tr class="bg-gradient-to-r from-olive-900 to-obsidian-950 text-gold-300 text-xs uppercase tracking-wider border-b border-gold-500/40">
-                      <th class="py-3.5 px-5 font-semibold">Statement Particular</th>
-                      <th class="py-3.5 px-5 font-semibold">Recorded Details</th>
+                    <tr>
+                      <th>Statement Particular</th>
+                      <th>Recorded Details</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-gold-500/20 text-sm bg-obsidian-900/70">
-                    <tr class="hover:bg-olive-900/30">
-                      <td class="py-4 px-5 font-semibold text-gold-300/90 w-1/3">Registered Beneficiary</td>
-                      <td class="py-4 px-5 text-white font-bold">
-                        D. Shukla
-                      </td>
+                  <tbody>
+                    <tr>
+                      <td class="td-label">Registered Beneficiary</td>
+                      <td class="text-white font-bold">D. Shukla</td>
                     </tr>
-                    <tr class="hover:bg-olive-900/30">
-                      <td class="py-4 px-5 font-semibold text-gold-300/90 w-1/3">Giftee Name</td>
-                      <td class="py-4 px-5 text-gold-300 font-bold">
-                        Jaya Biswas
-                      </td>
+                    <tr>
+                      <td class="td-label">Giftee Name</td>
+                      <td class="text-gold-300 font-bold">Jaya Biswas</td>
                     </tr>
-                    <tr class="hover:bg-olive-900/30">
-                      <td class="py-4 px-5 font-semibold text-gold-300/90">Payment Receipt Summary</td>
-                      <td class="py-4 px-5 text-stone-200 font-medium">
+                    <tr>
+                      <td class="td-label">Payment Receipt Summary</td>
+                      <td>
                         Received <span class="font-bold text-gold-300">Rupees 4,95,000</span> for booking of civil housing flat of <span class="font-bold text-white">1,180 square feet</span> in name of <span class="font-bold text-white">D. Shukla</span> (Giftee: <span class="font-bold text-gold-300">Jaya Biswas</span>).
                       </td>
                     </tr>
-                    <tr class="hover:bg-olive-900/30">
-                      <td class="py-4 px-5 font-semibold text-gold-300/90">Property Type &amp; Dimension</td>
-                      <td class="py-4 px-5 text-stone-200 font-medium">
-                        Civil Housing Flat — 1,180 sq. ft.
-                      </td>
+                    <tr>
+                      <td class="td-label">Property Type &amp; Dimension</td>
+                      <td>Civil Housing Flat — 1,180 sq. ft.</td>
                     </tr>
-                    <tr class="hover:bg-olive-900/30">
-                      <td class="py-4 px-5 font-semibold text-gold-300/90">Lottery Milestone</td>
-                      <td class="py-4 px-5 font-bold text-gold-300">
-                        Lottery to be conducted in July 2027.
-                      </td>
+                    <tr>
+                      <td class="td-label">Lottery Milestone</td>
+                      <td class="font-bold text-gold-300">Lottery to be conducted in July 2027.</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
 
               <!-- Flat Payment History Interactive Link -->
-              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="history-trigger-bar no-print">
                 <a
                   href="#flatPaymentHistorySection"
                   id="toggleFlatHistoryLink"
                   role="button"
                   aria-expanded="false"
-                  class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-sm border border-blue-400/60 shadow-lg transition-all cursor-pointer"
+                  class="payment-history-link"
                 >
-                  <i class="fa-solid fa-clock-rotate-left text-blue-200"></i>
-                  <span class="underline underline-offset-4">payment history</span>
-                  <i id="flatHistoryChevron" class="fa-solid fa-chevron-down text-xs text-blue-200 transition-transform duration-200"></i>
+                  <span>&#128197;</span>
+                  <span class="link-text">payment history</span>
+                  <span id="flatHistoryChevron" style="font-size:0.75rem; transition:transform 0.2s ease;">&#9660;</span>
                 </a>
-                <span class="text-xs font-mono text-gold-300/80">Giftee: Jaya Biswas • 6 Recorded Payments</span>
+                <span class="ref-code">Giftee: Jaya Biswas • 6 Payments (Total ₹ 2,67,000)</span>
               </div>
 
               <!-- Flat Payment History Table (Blue and White Colored Rows) -->
-              <div id="flatPaymentHistorySection" class="hidden animate-fade-in rounded-xl overflow-hidden border-2 border-blue-800 shadow-2xl bg-white">
-                <div class="bg-blue-900 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-white">
-                  <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-receipt text-blue-200"></i>
-                    <h3 class="text-sm font-extrabold uppercase tracking-wider">
-                      Flat Payment History — Giftee: Jaya Biswas
-                    </h3>
+              <div id="flatPaymentHistorySection" class="hidden animate-fade-in bw-history-card">
+                <div class="bw-history-header">
+                  <div class="bw-history-title">
+                    <span>Flat Payment History — Giftee: Jaya Biswas</span>
                   </div>
-                  <span class="text-xs font-mono bg-blue-950/70 px-2.5 py-1 rounded border border-blue-400/40 text-blue-100">
-                    2027 Schedule (6 Payments)
-                  </span>
+                  <span class="bw-history-badge">2027 Schedule (6 Payments)</span>
                 </div>
-                <div class="overflow-x-auto">
-                  <table class="w-full text-left border-collapse text-sm">
+                <div class="bw-table-scroll">
+                  <table class="bw-table">
                     <thead>
-                      <tr class="bg-blue-800 text-white text-xs uppercase tracking-wider border-b border-blue-700">
-                        <th class="py-3 px-4 font-bold w-16 text-center">Sl.</th>
-                        <th class="py-3 px-4 font-bold">Payment Date</th>
-                        <th class="py-3 px-4 font-bold">Particulars / Giftee</th>
-                        <th class="py-3 px-4 font-bold text-right">Amount (₹)</th>
+                      <tr>
+                        <th style="width:4rem; text-align:center;">Sl.</th>
+                        <th>Payment Date</th>
+                        <th>Particulars / Giftee</th>
+                        <th style="text-align:right;">Amount (₹)</th>
                       </tr>
                     </thead>
-                    <tbody class="font-medium">
-                      <tr class="bg-blue-100 text-blue-950 border-b border-blue-200">
-                        <td class="py-3 px-4 text-center font-bold">01</td>
-                        <td class="py-3 px-4 font-mono font-semibold">12 Jan 2027</td>
-                        <td class="py-3 px-4">Flat Installment — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-bold">45,000</td>
+                    <tbody>
+                      <tr class="bw-row-blue">
+                        <td style="text-align:center; font-weight:700;">01</td>
+                        <td class="font-mono font-bold">12 Jan 2027</td>
+                        <td>Flat Installment — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-bold" style="text-align:right;">44,000</td>
                       </tr>
-                      <tr class="bg-white text-slate-900 border-b border-blue-200">
-                        <td class="py-3 px-4 text-center font-bold text-blue-900">02</td>
-                        <td class="py-3 px-4 font-mono font-semibold">22 Feb 2027</td>
-                        <td class="py-3 px-4">Flat Installment — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-bold">44,000</td>
+                      <tr class="bw-row-white">
+                        <td style="text-align:center; font-weight:700; color:#1e3a8a;">02</td>
+                        <td class="font-mono font-bold">22 Feb 2027</td>
+                        <td>Flat Installment — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-bold" style="text-align:right;">45,000</td>
                       </tr>
-                      <tr class="bg-blue-100 text-blue-950 border-b border-blue-200">
-                        <td class="py-3 px-4 text-center font-bold">03</td>
-                        <td class="py-3 px-4 font-mono font-semibold">07 Jun 2027</td>
-                        <td class="py-3 px-4">Flat Installment — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-bold">44,000</td>
+                      <tr class="bw-row-blue">
+                        <td style="text-align:center; font-weight:700;">03</td>
+                        <td class="font-mono font-bold">07 June 2027</td>
+                        <td>Flat Installment — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-bold" style="text-align:right;">43,000</td>
                       </tr>
-                      <tr class="bg-white text-slate-900 border-b border-blue-200">
-                        <td class="py-3 px-4 text-center font-bold text-blue-900">04</td>
-                        <td class="py-3 px-4 font-mono font-semibold">30 Jul 2027</td>
-                        <td class="py-3 px-4">Flat Installment — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-bold">44,000</td>
+                      <tr class="bw-row-white">
+                        <td style="text-align:center; font-weight:700; color:#1e3a8a;">04</td>
+                        <td class="font-mono font-bold">30 July 2027</td>
+                        <td>Flat Installment — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-bold" style="text-align:right;">44,000</td>
                       </tr>
-                      <tr class="bg-blue-100 text-blue-950 border-b border-blue-200">
-                        <td class="py-3 px-4 text-center font-bold">05</td>
-                        <td class="py-3 px-4 font-mono font-semibold">23 Sept 2027</td>
-                        <td class="py-3 px-4">Flat Installment — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-bold">44,000</td>
+                      <tr class="bw-row-blue">
+                        <td style="text-align:center; font-weight:700;">05</td>
+                        <td class="font-mono font-bold" style="color:#1e3a8a;">23 Sept 2027 (23rd Oct Receipt)</td>
+                        <td style="font-weight:700;">23rd Oct Installment Tranche — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-extrabold" style="text-align:right; color:#1e3a8a;">46,000</td>
                       </tr>
-                      <tr class="bg-white text-slate-900 border-b border-blue-300">
-                        <td class="py-3 px-4 text-center font-bold text-blue-900">06</td>
-                        <td class="py-3 px-4 font-mono font-bold text-blue-900">23 Nov 2027</td>
-                        <td class="py-3 px-4 font-semibold">23rd Oct Installment (Settled 23 Nov 2027) — Giftee: Jaya Biswas</td>
-                        <td class="py-3 px-4 text-right font-mono font-extrabold text-blue-950">46,000</td>
+                      <tr class="bw-row-white">
+                        <td style="text-align:center; font-weight:700; color:#1e3a8a;">06</td>
+                        <td class="font-mono font-bold">23 November 2027</td>
+                        <td>Flat Installment — Giftee: Jaya Biswas</td>
+                        <td class="font-mono font-bold" style="text-align:right;">45,000</td>
                       </tr>
                     </tbody>
                     <tfoot>
-                      <tr class="bg-blue-950 text-white font-extrabold">
-                        <td colspan="3" class="py-3.5 px-4 uppercase tracking-wider text-xs sm:text-sm">
+                      <tr>
+                        <td colspan="3" style="text-transform:uppercase; letter-spacing:0.05em; font-size:0.8125rem;">
                           Total Flat Payment Received (All 6 Payments)
                         </td>
-                        <td class="py-3.5 px-4 text-right font-mono text-base text-amber-300">
+                        <td class="font-mono" style="text-align:right; font-size:1rem; color:#fcd34d;">
                           ₹ 2,67,000
                         </td>
                       </tr>
@@ -385,13 +2003,279 @@
               </div>
 
               <!-- Institutional Verification Box -->
-<!-- ... existing code ... -->
-      // Autofocus password input on initial load
-      window.addEventListener('DOMContentLoaded', () => {
+              <div class="notice-banner">
+                <span style="color:var(--gold-400); font-size:1.15rem; flex-shrink:0;">&#10004;</span>
+                <div>
+                  <h3 class="notice-title">Booking Receipt Acknowledgment</h3>
+                  <p class="notice-sub">
+                    Receipt of <strong class="text-white">Rupees 4,95,000</strong> is duly credited towards the civil housing flat booking (1,180 sq. ft.) registered under <strong class="text-white">D. Shukla</strong> (Giftee: <strong class="text-gold-300">Jaya Biswas</strong>). Allotment numbers will be finalized following the lottery scheduled in <strong class="text-gold-300">July 2027</strong>.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               PANEL 3: STORES STATEMENT OF ACCOUNT
+               =============================================================== -->
+          <div id="panel-stores" class="tab-panel hidden animate-fade-in">
+            
+            <!-- Statement Header Bar -->
+            <div class="statement-header">
+              <div>
+                <div class="badge-row">
+                  <span class="status-pill">Possession: September 2027</span>
+                  <span class="ref-code">REF: DIFM/STR/1040-MS</span>
+                </div>
+                <h2 class="statement-title gold-emboss-text">
+                  Statement of Account — Stores / Unit Registry
+                </h2>
+              </div>
+              <div class="statement-header-right">
+                <p class="header-meta-label">Booked In Name Of</p>
+                <p class="header-meta-value">Mithu Sahana</p>
+              </div>
+            </div>
+
+            <!-- Statement Body -->
+            <div class="statement-body">
+              
+              <!-- Key Metrics Grid -->
+              <div class="metrics-grid-4">
+                <div class="metric-card-olive">
+                  <p class="metric-kicker">Payment Received</p>
+                  <p class="metric-value-lg font-mono" style="font-size:1.45rem;">₹2,25,000</p>
+                  <p class="metric-sub">Rupees 2 Lakhs 25 Thousand</p>
+                </div>
+
+                <div class="metric-card-dark">
+                  <p class="metric-kicker" style="color:rgba(229,190,96,0.85);">Booked Area</p>
+                  <p class="metric-value-lg metric-value-gold" style="font-size:1.45rem;">1,040 <span style="font-size:0.875rem; color:var(--stone-300);">sq. ft.</span></p>
+                  <p class="metric-sub" style="color:var(--stone-400);">Flat Booked Specification</p>
+                </div>
+
+                <div class="metric-card-olive">
+                  <p class="metric-kicker">Allotment Date</p>
+                  <p class="metric-value-lg" style="font-size:1.35rem;">July 2027</p>
+                  <p class="metric-sub">Official Allotment Schedule</p>
+                </div>
+
+                <div class="metric-card-dark">
+                  <p class="metric-kicker" style="color:rgba(229,190,96,0.85);">Possession Date</p>
+                  <p class="metric-value-lg metric-value-gold" style="font-size:1.35rem;">September 2027</p>
+                  <p class="metric-sub" style="color:var(--stone-400);">Scheduled Handover</p>
+                </div>
+              </div>
+
+              <!-- Formal Statement Ledger Table -->
+              <div class="ledger-wrap">
+                <table class="ledger-table">
+                  <thead>
+                    <tr>
+                      <th>Statement Particular</th>
+                      <th>Recorded Details</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="td-label">Allottee / Applicant Name</td>
+                      <td class="text-white font-bold">Mithu Sahana</td>
+                    </tr>
+                    <tr>
+                      <td class="td-label">Unit &amp; Area Details</td>
+                      <td>
+                        Flat booked for <span class="font-bold text-white">Mithu Sahana</span>, <span class="font-bold text-white">1,040 square feet</span>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="td-label">Payment Received</td>
+                      <td class="font-bold text-gold-300">
+                        Rupees 2 Lakhs 25 Thousand (₹2,25,000)
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="td-label">Allotment &amp; Possession Timeline</td>
+                      <td>
+                        Allotment in <span class="font-bold text-gold-300">July 2027</span>, possession in <span class="font-bold text-gold-300">September 2027</span>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="td-label">Delay / Legal Case Remark</td>
+                      <td>
+                        There was a <span class="font-bold text-amber-300">6-year gap because of a court case for invalid land</span>.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Highlighted Official Legal / Case Note Banner -->
+              <div class="notice-banner notice-banner-amber">
+                <span style="color:var(--gold-400); font-size:1.15rem; flex-shrink:0;">&#9878;</span>
+                <div>
+                  <h3 class="notice-title">Official Registry Note — Litigation &amp; Schedule Gap</h3>
+                  <p class="notice-lead">
+                    Flat booked for Mithu Sahana (1,040 sq. ft.) — Payment received: Rupees 2 Lakhs 25 Thousand. Allotment in July 2027, possession in September 2027.
+                  </p>
+                  <p class="notice-sub">
+                    Please note: There was a <strong class="text-amber-300">6-year gap because of a court case for invalid land</strong> prior to the revised July 2027 allotment and September 2027 possession schedule.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         INSTITUTIONAL FOOTER
+         ===================================================================== -->
+    <footer class="site-footer">
+      <div class="container-max footer-inner">
+        <div class="footer-grid">
+          
+          <!-- Footer Brand -->
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div class="gold-emboss-plate" style="padding:0.375rem; border-radius:0.5rem;">
+              <svg width="48" height="30" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M68 96 C46 84, 34 62, 38 32" stroke="#e5be60" stroke-width="3" stroke-linecap="round"/>
+                <path d="M152 96 C174 84, 186 62, 182 32" stroke="#e5be60" stroke-width="3" stroke-linecap="round"/>
+                <path d="M72 54 L110 24 L148 54" stroke="#e5be60" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M84 55 V88 H136 V55" fill="#14190d" stroke="#e5be60" stroke-width="3"/>
+                <rect x="103" y="67" width="14" height="21" fill="#e5be60"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-extrabold gold-emboss-text" style="font-size:0.875rem; letter-spacing:0.1em; text-transform:uppercase;">D I F M Facility Portal</p>
+              <p style="font-size:0.75rem; color:var(--stone-400);">Affordable Housing &amp; Urban Development Authority</p>
+            </div>
+          </div>
+
+          <!-- Center Disclaimer -->
+          <div style="font-size:0.75rem; color:var(--stone-400); line-height:1.55;">
+            <p class="text-gold-300 font-bold" style="text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.25rem;">Confidential Account Statement</p>
+            <p>
+              Information displayed within this portal is restricted to authorized account holders. Official allotments are subject to lottery verification and statutory compliance.
+            </p>
+          </div>
+
+          <!-- Right Status -->
+          <div class="footer-right">
+            <div style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.25rem 0.75rem; border-radius:9999px; background-color:rgba(31,38,21,0.9); border:1px solid rgba(201,158,56,0.42); color:var(--gold-300); font-size:0.75rem;">
+              <span class="status-dot-gold"></span>
+              <span>Portal Security: Active</span>
+            </div>
+            <p style="font-size:0.75rem; color:var(--stone-400); margin-top:0.5rem;">
+              Designated Zones: Newtown • Rajarhat • Salt Lake • Greater Kolkata
+            </p>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026–2027 D I F M Facility Portal. All Rights Reserved.</p>
+          <p class="font-mono" style="color:rgba(229,190,96,0.75);">SYSTEM ID: DIFM-PORTAL-V4 // SESSION PROTECTED</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC (Authentication, Tab Switching, Payment History & Lock)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const REQUIRED_PASSKEY = 'barbarossa001';
+
+      const lockScreen = document.getElementById('lockScreen');
+      const lockCard = document.getElementById('lockCard');
+      const dashboardView = document.getElementById('dashboardView');
+      const loginForm = document.getElementById('loginForm');
+      const passwordInput = document.getElementById('portalPassword');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const eyeOpenIcon = document.getElementById('eyeOpenIcon');
+      const eyeClosedIcon = document.getElementById('eyeClosedIcon');
+      const loginError = document.getElementById('loginError');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const navTabBtns = document.querySelectorAll('.nav-tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      // Toggle Password Visibility
+      togglePasswordBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.getAttribute('type') === 'password';
+        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+        eyeOpenIcon.classList.toggle('hidden', isPassword);
+        eyeClosedIcon.classList.toggle('hidden', !isPassword);
         passwordInput.focus();
       });
 
-      // Toggle Payment History drawers for Flat and Land menus
+      // Handle Login / Unlock Submission
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const enteredValue = passwordInput.value.trim();
+
+        if (enteredValue === REQUIRED_PASSKEY) {
+          loginError.classList.add('hidden');
+          passwordInput.value = '';
+          passwordInput.setAttribute('type', 'password');
+          eyeOpenIcon.classList.remove('hidden');
+          eyeClosedIcon.classList.add('hidden');
+
+          lockScreen.classList.add('hidden');
+          dashboardView.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          loginError.classList.remove('hidden');
+          lockCard.classList.remove('animate-shake');
+          void lockCard.offsetWidth;
+          lockCard.classList.add('animate-shake');
+          passwordInput.focus();
+          passwordInput.select();
+        }
+      });
+
+      passwordInput.addEventListener('input', function () {
+        if (!loginError.classList.contains('hidden')) {
+          loginError.classList.add('hidden');
+        }
+      });
+
+      // Left Column Navigation Switching (Land, Flat, Stores)
+      function switchTab(targetTab) {
+        navTabBtns.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-tab') === targetTab;
+          if (isSelected) {
+            btn.classList.remove('nav-tab-inactive');
+            btn.classList.add('nav-tab-active');
+          } else {
+            btn.classList.remove('nav-tab-active');
+            btn.classList.add('nav-tab-inactive');
+          }
+        });
+
+        tabPanels.forEach((panel) => {
+          if (panel.id === `panel-${targetTab}`) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      }
+
+      navTabBtns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          switchTab(this.getAttribute('data-tab'));
+        });
+      });
+
+      // Toggle Payment History Drawers
       function setupHistoryToggle(linkId, sectionId, chevronId) {
         const linkEl = document.getElementById(linkId);
         const sectionEl = document.getElementById(sectionId);
@@ -404,18 +2288,33 @@
           if (isHidden) {
             sectionEl.classList.remove('hidden');
             linkEl.setAttribute('aria-expanded', 'true');
-            if (chevronEl) chevronEl.classList.add('rotate-180');
+            if (chevronEl) chevronEl.classList.add('chevron-rotate');
             sectionEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           } else {
             sectionEl.classList.add('hidden');
             linkEl.setAttribute('aria-expanded', 'false');
-            if (chevronEl) chevronEl.classList.remove('rotate-180');
+            if (chevronEl) chevronEl.classList.remove('chevron-rotate');
           }
         });
       }
 
-      setupHistoryToggle('toggleFlatHistoryLink', 'flatPaymentHistorySection', 'flatHistoryChevron');
       setupHistoryToggle('toggleLandHistoryLink', 'landPaymentHistorySection', 'landHistoryChevron');
+      setupHistoryToggle('toggleFlatHistoryLink', 'flatPaymentHistorySection', 'flatHistoryChevron');
+
+      // Handle Logout
+      logoutBtn.addEventListener('click', function () {
+        dashboardView.classList.add('hidden');
+        lockScreen.classList.remove('hidden');
+        loginError.classList.add('hidden');
+        passwordInput.value = '';
+        switchTab('land');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => passwordInput.focus(), 100);
+      });
+
+      window.addEventListener('DOMContentLoaded', () => {
+        passwordInput.focus();
+      });
     })();
   </script>
 </body>
